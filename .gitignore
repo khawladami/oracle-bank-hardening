@@ -1,0 +1,17 @@
+# Secrets - NEVER commit
+.env
+*.pem
+*.key
+*.p12
+wallet/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Logs and editor files
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,18 @@
+# Oracle AI Database 26ai Free (release 23.26.3.0.0) - test environment
+# The image is pinned by digest so that a reviewer gets exactly the same image
+# (the "latest" tag can change at any time).
+services:
+  oracle-free:
+    image: gvenzl/oracle-free@sha256:7ed34d0ade89c91a553c9cbe9d42457c758fa29a762aaaa3137541ff30a2d1cb
+    container_name: oracle-bank
+    ports:
+      # Bound to localhost only: the listener is not exposed to the network
+      - "127.0.0.1:1521:1521"
+    environment:
+      # gvenzl images read ORACLE_PASSWORD; the value comes from .env (ORACLE_PWD)
+      ORACLE_PASSWORD: ${ORACLE_PWD:?Set ORACLE_PWD in the .env file}
+    volumes:
+      - oradata:/opt/oracle/oradata
+
+volumes:
+  oradata:
