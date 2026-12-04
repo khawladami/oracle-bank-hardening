@@ -52,3 +52,7 @@ Soutenance : 15 min (3 min contexte/architecture, 5 min démo, 2 min résultats,
 - [ ] Tous les livrables remis
 - [ ] Dépôt organisé, installation et usage documentés
 - [ ] Je peux défendre chaque choix technique seul devant le jury
+
+## Points à ne pas oublier (issus de checklist_finale.md)
+- [ ] Rapport et présentation rédigés en anglais professionnel
+- [ ] Compte d'audit sans le rôle DBA ; comptes de démonstration : BANK_APP, BANK_MANAGER, TEST_DBA, OLD_EMPLOYEE
