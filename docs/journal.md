@@ -4,99 +4,144 @@ Une section par jour : fait / problèmes / décisions. Ce journal alimente la se
 « Challenges encountered and solutions » du rapport. Corriger les informations ci-dessous si
 elles ne correspondent pas à ce qui a été réellement fait.
 
-## Jour 1 - mardi 1er décembre 2026
+Journal de bord
 
-**Fait**
-- Lecture du sujet (projet 07) et des consignes générales ; checklist dans `exigences.md`.
-- Fiche client (Atlas Bank) et indicateurs rédigés.
-- Structure du dépôt Git et `docker-compose.yml` créés.
-- Image Docker `gvenzl/oracle-free` déjà présente en local : vérifiée.
-  - Créée le 30/08/2026, architecture linux/amd64, auteur Gerald Venzl, licence de l'image Apache-2.0.
-  - Digest : `sha256:7ed34d0ade89c91a553c9cbe9d42457c758fa29a762aaaa3137541ff30a2d1cb`.
-  - Version de la base (relevée dans `v$version`) : Oracle AI Database 26ai Free Release 23.26.3.0.0.
-  - Port 1521 libre, 8,2 Go de RAM disponibles pour Docker.
-- Conteneur de test jetable (port 1522) : démarrage correct, `FREEPDB1` en `READ WRITE`.
-- Vues nécessaires à l'audit : toutes accessibles.
-  - 32 utilisateurs, 0 compte avec mot de passe par défaut, `SYS` seul dans le fichier de mots de passe, 54 lignes de profils.
-  - Unified Auditing, Fine-grained Auditing, TDE : disponibles. Database Vault : indisponible.
-  - `remote_login_passwordfile` = EXCLUSIVE ; `audit_sys_operations` = FALSE (à confirmer en C17).
-- Preuve enregistrée : `docs/evidence/verification_image.txt`.
+Une section par jour : fait / problèmes / décisions. Ce journal alimente la section « Challenges encountered and solutions » du rapport. Corriger les informations ci-dessous si elles ne correspondent pas à ce qui a été réellement fait.
 
-**Problèmes**
-- Les labels de l'image ne donnent pas la version d'Oracle : relevée dans la base.
-- Aucun statut `healthy` dans `docker ps` pour cette image : l'état de la base est vérifié avec les logs et une requête SQL.
-- La base neuve n'a aucun compte avec mot de passe par défaut : il faudra en créer un volontairement (jour 3) pour avoir un « avant » détectable.
+Jour 1 - mardi 1er décembre 2026
 
-**Décisions**
-- Ne pas retélécharger l'image du registre Oracle : l'image `gvenzl/oracle-free` locale est validée.
-- Ne pas réutiliser l'ancien conteneur `oracle-free` (état et mot de passe inconnus) : nouveau conteneur `oracle-bank`.
-- Figer l'image par son digest dans `docker-compose.yml`.
-- Publier le port 1521 sur `127.0.0.1` seulement.
-- Limite à documenter : Database Vault indisponible sur Oracle Free.
-- Dans les contrôles, séparer les comptes maintenus par Oracle (`oracle_maintained = 'N'`) pour éviter les faux positifs.
+Fait
 
-## Jour 2 - mercredi 2 décembre
+Lecture du sujet (projet 07) et des consignes générales.
+Planning du 1er au 12 décembre et cahier des charges établis avec l'aide d'une IA (Claude).
+Image Docker gvenzl/oracle-free déjà présente en local : vérifiée.
+Créée le 30/08/2026, architecture linux/amd64, auteur Gerald Venzl, licence de l'image Apache-2.0.
+Digest : sha256:7ed34d0ade89c91a553c9cbe9d42457c758fa29a762aaaa3137541ff30a2d1cb.
+Version de la base (relevée dans v$version) : Oracle AI Database 26ai Free Release 23.26.3.0.0.
+Port 1521 libre, 8,2 Go de RAM disponibles pour Docker.
+Conteneur de test jetable (port 1522) : démarrage correct, FREEPDB1 en READ WRITE.
+Vues nécessaires à l'audit : toutes accessibles.
+32 utilisateurs, 0 compte avec mot de passe par défaut, SYS seul dans le fichier de mots de passe, 54 lignes de profils.
+Unified Auditing, Fine-grained Auditing, TDE : disponibles. Database Vault : indisponible.
+remote_login_passwordfile = EXCLUSIVE ; audit_sys_operations = FALSE (à confirmer en C17).
+Preuve enregistrée : docs/evidence/verification_image.txt.
+Projet de départ (structure du dépôt et fichiers de documentation) préparé avec l'aide d'une IA (Claude) et reçu le soir sous forme de zip.
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Problèmes
 
-## Jour 3 - jeudi 3 décembre
+Les labels de l'image ne donnent pas la version d'Oracle : relevée dans la base.
+Aucun statut healthy dans docker ps pour cette image : l'état de la base est vérifié avec les logs et une requête SQL.
+La base neuve n'a aucun compte avec mot de passe par défaut : il faudra en créer un volontairement (jour 3 du planning) pour avoir un « avant » détectable.
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Décisions
 
-## Jour 4 - vendredi 4 décembre
+Ne pas retélécharger l'image du registre Oracle : l'image gvenzl/oracle-free locale est validée.
+Ne pas réutiliser l'ancien conteneur oracle-free (état et mot de passe inconnus) : nouveau conteneur oracle-bank.
+Figer l'image par son digest dans docker-compose.yml.
+Publier le port 1521 sur 127.0.0.1 seulement.
+Limite à documenter : Database Vault indisponible sur Oracle Free.
+Dans les contrôles, séparer les comptes maintenus par Oracle (oracle_maintained = 'N') pour éviter les faux positifs.
+Jour 2 - mercredi 2 décembre
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Fait
 
-## Jour 5 - samedi 5 décembre
+Projet de départ introuvable dans Téléchargements : retrouvé dans le dossier « Mon projet oracle » du Bureau, puis extrait avec l'Explorateur Windows.
+Dossier copié dans C:\Users\KH\oracle-bank-hardening (le vrai projet était le dossier intérieur : l'extraction avait créé un dossier imbriqué).
+Fichier .env créé à partir de .env.example avec mes propres mots de passe ; contrôle : aucune occurrence de ChangeMe (Select-String).
+Documents de travail reçus (PDF) : programme jour par jour, checklist des 44 étapes, guide pas à pas des phases 1 et 2.
+Git for Windows installé (C:\Program Files\Git\cmd\git.exe présent).
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Problèmes
 
-## Jour 6 - dimanche 6 décembre
+git non reconnu : la fenêtre PowerShell ouverte avant l'installation ne connaissait pas le nouveau PATH. Solution : $env:Path += ";C:\Program Files\Git\cmd" (valable pour la fenêtre en cours), puis ouvrir une nouvelle fenêtre.
+Erreur de syntaxe PowerShell : <chemin> tapé tel quel (espace réservé non remplacé par le vrai chemin). Solution : extraction via l'Explorateur.
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Décisions
 
-## Jour 7 - lundi 7 décembre
+Travailler depuis C:\Users\KH\oracle-bank-hardening.
+Laisser le zip et le dossier extrait sur le Bureau comme sauvegarde.
+Jour 3 - jeudi 3 décembre
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Fait
 
-## Jour 8 - mardi 8 décembre
+Git opérationnel : git version 2.56.1.windows.2.
+Python 3.13.9 présent (version relevée pour la section « Implementation Environment » du rapport).
+Dépôt Git initialisé (git init -b main). .env bien ignoré : git check-ignore -v .env renvoie .gitignore:2:.env. Fichiers ajoutés avec git add ., sans .env.
+Réception d'une checklist d'exigences détaillée (31 sections, en anglais).
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Problèmes
 
-## Jour 9 - mercredi 9 décembre
+Avertissements LF will be replaced by CRLF lors de git add : sans conséquence (fins de ligne Windows).
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Décisions
 
-## Jour 10 - jeudi 10 décembre
+Garder deux niveaux d'exigences : exigences.md pour le suivi quotidien, et la checklist détaillée pour la vérification finale (11 et 12 décembre).
+Points à traiter avant la remise : rapport et présentation en anglais ; autorisation écrite du professeur pour le travail individuel.
+Jour 4 - vendredi 4 décembre
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Fait
 
-## Jour 11 - vendredi 11 décembre
+Identité Git configurée (user.name, user.email).
+Contrôles avant commit : .env absent de git status ; verification_image.txt rangé dans docs/evidence/.
+Premier commit : a580c41 « Day 1: project structure, requirements, client brief » (17 fichiers, 377 lignes).
+Mise à jour du journal (ce fichier).
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Problèmes
 
-## Jour 12 - samedi 12 décembre (marge)
+git config --global user.name ne renvoyait rien : l'identité Git n'avait jamais été configurée. Solution : git config --global avec mon nom et mon e-mail.
+Commandes collées au milieu de l'ancien texte du terminal : résultat illisible. Solution : cls, puis une commande à la fois.
 
-**Fait** :
-**Problèmes** :
-**Décisions** :
+Décisions
+
+Terminer la phase 1 (envoi du dépôt sur GitHub, en privé), puis passer à la phase 2.
+
+Reste à faire
+
+Phase 2 : démarrer Oracle avec Docker Compose, créer le compte d'audit, tester SQLcl et la connexion Python.
+Jour 5 - samedi 5 décembre
+
+Fait :
+Problèmes :
+Décisions :
+
+Jour 6 - dimanche 6 décembre
+
+Fait :
+Problèmes :
+Décisions :
+
+Jour 7 - lundi 7 décembre
+
+Fait :
+Problèmes :
+Décisions :
+
+Jour 8 - mardi 8 décembre
+
+Fait :
+Problèmes :
+Décisions :
+
+Jour 9 - mercredi 9 décembre
+
+Fait :
+Problèmes :
+Décisions :
+
+Jour 10 - jeudi 10 décembre
+
+Fait :
+Problèmes :
+Décisions :
+
+Jour 11 - vendredi 11 décembre
+
+Fait :
+Problèmes :
+Décisions :
+
+Jour 12 - samedi 12 décembre (marge)
+
+Fait :
+Problèmes :
+Décisions :
