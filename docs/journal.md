@@ -41,6 +41,7 @@ Figer l'image par son digest dans docker-compose.yml.
 Publier le port 1521 sur 127.0.0.1 seulement.
 Limite à documenter : Database Vault indisponible sur Oracle Free.
 Dans les contrôles, séparer les comptes maintenus par Oracle (oracle_maintained = 'N') pour éviter les faux positifs.
+
 Jour 2 - mercredi 2 décembre
 
 Fait
@@ -60,6 +61,7 @@ Décisions
 
 Travailler depuis C:\Users\KH\oracle-bank-hardening.
 Laisser le zip et le dossier extrait sur le Bureau comme sauvegarde.
+
 Jour 3 - jeudi 3 décembre
 
 Fait
@@ -77,6 +79,7 @@ Décisions
 
 Garder deux niveaux d'exigences : exigences.md pour le suivi quotidien, et la checklist détaillée pour la vérification finale (11 et 12 décembre).
 Points à traiter avant la remise : rapport et présentation en anglais ; autorisation écrite du professeur pour le travail individuel.
+
 Jour 4 - vendredi 4 décembre
 
 Fait
@@ -85,6 +88,7 @@ Identité Git configurée (user.name, user.email).
 Contrôles avant commit : .env absent de git status ; verification_image.txt rangé dans docs/evidence/.
 Premier commit : a580c41 « Day 1: project structure, requirements, client brief » (17 fichiers, 377 lignes).
 Mise à jour du journal (ce fichier).
+Dépôt envoyé sur GitHub (privé), 3 commits poussés.
 
 Problèmes
 
@@ -98,6 +102,7 @@ Terminer la phase 1 (envoi du dépôt sur GitHub, en privé), puis passer à la 
 Reste à faire
 
 Phase 2 : démarrer Oracle avec Docker Compose, créer le compte d'audit, tester SQLcl et la connexion Python.
+
 Jour 5 - samedi 5 décembre
 
 Fait :
