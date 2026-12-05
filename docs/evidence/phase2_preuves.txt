@@ -1,0 +1,66 @@
+﻿PHASE 2 - PREUVES (genere le 2026-12-05 03:11)
+
+=== 1. Conteneur ===
+NAMES         STATUS       PORTS
+oracle-bank   Up 3 hours   127.0.0.1:1521->1521/tcp
+
+=== 2. Base : version, PDB, compte d'audit (SYS dans le conteneur) ===
+
+BANNER_FULL
+--------------------------------------------------------------------------------
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for F
+ree
+Version 23.26.3.0.0
+
+
+
+NAME																 OPEN_MODE
+-------------------------------------------------------------------------------------------------------------------------------- ----------
+PDB$SEED															 READ ONLY
+FREEPDB1															 READ WRITE
+
+
+USERNAME	ACCOUNT_STATUS
+--------------- --------------------------------
+SEC_AUDITOR	OPEN
+
+
+GRANTED_ROLE
+-------------------------
+AUDIT_VIEWER
+SELECT_CATALOG_ROLE
+
+
+=== 3. SQLcl : connexion SEC_AUDITOR et refus d'ecriture ===
+SQLcl : version 26.3.2.0 Production, build : 26.3.2.330.1443
+USER est "SEC_AUDITOR"
+
+   [1mNB_UTILISATEURS[m 
+__________________ 
+                33 
+
+
+   [1mNB_LIGNES_AUDIT[m 
+__________________ 
+             13929 
+
+
+Erreur commen├ºant ├á la ligne: 5 de la commande -
+CREATE TABLE test_ecriture (id NUMBER)
+Rapport d'erreur -
+ORA-01031: privil├¿ges insuffisants
+Help: https://docs.oracle.com/error-help/db/ora-01031/
+
+Erreur commen├ºant ├á la ligne: 6 de la commande -
+SELECT name FROM sys.user$ FETCH FIRST 1 ROWS ONLY
+Erreur ├á la ligne de commande: 6 Colonne: 22
+Rapport d'erreur -
+Erreur SQL : ORA-00942: Table ou vue  "SYS"."USER$" inexistante
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+=== 4. Python ===
+Python 3.13.9
+Connexion reussie
+  Compte    : SEC_AUDITOR
+  Conteneur : FREEPDB1
+  Comptes   : 33

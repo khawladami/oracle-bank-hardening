@@ -105,9 +105,26 @@ Phase 2 : démarrer Oracle avec Docker Compose, créer le compte d'audit, tester
 
 Jour 5 - samedi 5 décembre
 
-Fait :
-Problèmes :
-Décisions :
+Fait
+Conteneur oracle-bank démarré avec Docker Compose (image figée par son digest, port publié sur 127.0.0.1 seulement). 
+Base vérifiée : Oracle AI Database 26ai Free 23.26.3.0.0, FREEPDB1 en READ WRITE. 
+Compte d'audit SEC_AUDITOR créé dans FREEPDB1 avec CREATE SESSION, SELECT_CATALOG_ROLE et AUDIT_VIEWER, sans le rôle DBA. 
+Java 21 (Temurin 21.0.13.1) et SQLcl 26.3.2.0 installés. 
+Connexion de SEC_AUDITOR validée avec SQLcl et avec Python (oracledb 26.2.0, environnement virtuel .venv). 
+Refus vérifiés : création de table (ORA-01031) et lecture de SYS.USER$ (ORA-00942). 
+Preuves : docs/evidence/phase2_preuves.txt et 11 captures d'écran. 
+Script setup/test_connexion.py et requirements.txt ajoutés au dépôt.
+
+Problèmes
+Messages d'horloge --ATTENTION-- au démarrage d'Oracle sous Docker Desktop : décalage inférieur à la limite de 5 secondes, sans conséquence. 
+DB_USER valait audit_scan dans .env et .env.example, alors que la checklist impose SEC_AUDITOR : nom aligné dans les deux fichiers. 
+Java et SQLcl n'étaient pas installés. Installation de Java bloquée, puis erreur 1618 (Windows Installer occupé) : la fenêtre d'autorisation Windows était cachée dans la barre des tâches. 
+Une fois la fenêtre traitée, Java s'est installé. Le mode « Sélection » de PowerShell (clic dans la fenêtre) a mis un script en pause.
+
+Décisions
+Nom du compte d'audit : SEC_AUDITOR (checklist). Ne pas réutiliser l'ancien conteneur oracle-free. 
+Installer SQLcl dans C:\Users\KH\tools\sqlcl, hors du dépôt. Utiliser un environnement virtuel .venv et figer les versions dans requirements.txt. 
+Ranger les scripts de test dans setup/.
 
 Jour 6 - dimanche 6 décembre
 
