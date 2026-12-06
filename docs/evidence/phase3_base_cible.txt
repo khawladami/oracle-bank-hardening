@@ -1,0 +1,57 @@
+﻿    === Comptages
+    
+    TABLE_NAME	       NB
+    -------------- ----------
+    CUSTOMERS	      300
+    ACCOUNTS	      480
+    TRANSACTIONS	     1440
+    
+    3 rows selected.
+    
+    === Comptes non maintenus par Oracle
+    
+    USERNAME	PROFILE 	   ACCOUNT_STATUS   LAST_LOGIN
+    --------------- ------------------ ---------------- ----------------
+    BANK_APP	BANK_PROFILE	   OPEN
+    BANK_MANAGER	BANK_PROFILE	   OPEN
+    BANK_OWNER	DEFAULT 	   OPEN
+    OLD_EMPLOYEE	BANK_WEAK_PROFILE  OPEN
+    PDBADMIN	DEFAULT 	   OPEN
+    SCOTT		BANK_WEAK_PROFILE  OPEN
+    SEC_AUDITOR	DEFAULT 	   OPEN 	    2026-12-06 11:56
+    TEST_DBA	BANK_WEAK_PROFILE  OPEN
+    
+    8 rows selected.
+    
+    === V01 : mot de passe par defaut
+    
+    USERNAME
+    ---------------
+    SCOTT
+    
+    1 row selected.
+    
+    === V02 : role DBA
+    
+    GRANTEE
+    ---------------
+    TEST_DBA
+    
+    1 row selected.
+    
+    === V04 : droits de PUBLIC sur le schema bancaire
+    
+    TABLE_NAME     PRIVILEGE
+    -------------- --------------------
+    CUSTOMERS      SELECT
+    
+    1 row selected.
+    
+    === V05 : privileges ANY de BANK_APP
+    
+    PRIVILEGE
+    --------------------
+    SELECT ANY TABLE
+    
+    1 row selected.
+    

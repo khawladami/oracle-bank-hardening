@@ -1,0 +1,30 @@
+﻿    
+    CONTROLE				     TROUVE ATTENDU STATU
+    -------------------------------------------- ------ ------- -----
+    Nombre de clients				300	300 OK
+    Nombre de comptes				480	480 OK
+    Comptes courants				300	300 OK
+    Comptes epargne 				180	180 OK
+    Nombre de transactions			       1440    1440 OK
+    Clients sans compte				  0	  0 OK
+    Comptes sans exactement 3 transactions		  0	  0 OK
+    Soldes hors de 0 a 200000			  0	  0 OK
+    Montants hors de 10 a 5000			  0	  0 OK
+    Transactions hors des 12 derniers mois		  0	  0 OK
+    E-mails hors domaine .test			  0	  0 OK
+    Identifiants nationaux hors format XX		  0	  0 OK
+    IBAN en double					  0	  0 OK
+    
+    SOMME_SOLDES
+    ------------
+      47748298.1
+    
+    1 row selected.
+    
+    
+    SOMME_MONTANTS
+    --------------
+        3616698.92
+    
+    1 row selected.
+    

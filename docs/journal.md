@@ -126,11 +126,21 @@ Nom du compte d'audit : SEC_AUDITOR (checklist). Ne pas réutiliser l'ancien con
 Installer SQLcl dans C:\Users\KH\tools\sqlcl, hors du dépôt. Utiliser un environnement virtuel .venv et figer les versions dans requirements.txt. 
 Ranger les scripts de test dans setup/.
 
-Jour 6 - dimanche 6 décembre
+## Jour 6 – 6 décembre 2026 – Phase 3 (base cible)
 
-Fait :
-Problèmes :
-Décisions :
+**Fait**
+- Scripts 01 à 05 : compte d'audit, schéma bancaire, données de test, comptes légitimes, vulnérabilités V01 à V09.
+- Données reproductibles : 300 clients, 480 comptes, 1 440 transactions (graine fixe 2026, date de référence fixe).
+- reset_env.ps1 : reconstruction complète en 58 s, puis 67 s à la seconde exécution, résultats identiques (étape 11 validée).
+
+**Problèmes rencontrés**
+- Seulement 300 comptes au lieu de 480 : DBMS_RANDOM dans un WHERE donne un résultat non reproductible. Corrigé avec MOD(customer_id, 5) < 3.
+- Fichiers de preuve en UTF-16 (Tee-Object sous PowerShell 5) : convertis en UTF-8.
+- Commandes lancées depuis le mauvais dossier : toujours se placer dans oracle-bank-hardening d'abord.
+
+**Décisions**
+- Mots de passe uniquement dans .env, jamais dans Git.
+- SCOTT/tiger conservé volontairement (V01), à documenter comme exception.
 
 Jour 7 - lundi 7 décembre
 
