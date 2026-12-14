@@ -1,4 +1,4 @@
-# Journal de bord
+﻿# Journal de bord
 
 Une section par jour : fait / problèmes / décisions. Ce journal alimente la section
 « Challenges encountered and solutions » du rapport. Corriger les informations ci-dessous si
@@ -142,12 +142,40 @@ Ranger les scripts de test dans setup/.
 - Mots de passe uniquement dans .env, jamais dans Git.
 - SCOTT/tiger conservé volontairement (V01), à documenter comme exception.
 
-Jour 7 - lundi 7 décembre
+Jour 7 - Phase 4 : baseline de sécurité
 
-Fait :
-Problèmes :
-Décisions :
+Objectif
+Établir l'état de référence de la base cible avant tout durcissement : 18 contrôles du catalogue officiel (SEC-01 à SEC-18), exécutés en lecture seule avec le compte SEC_AUDITOR.
 
+Fait
+- Liste des contrôles alignée sur le catalogue de docs/checklist_finale.md. La numérotation interne C01 à C17 est conservée et reliée aux SEC-xx par un tableau de correspondance (audit/baseline.md).
+- audit/baseline_queries.sql (18 contrôles) et audit/run_baseline.ps1 (requêtes SQLcl avec SEC_AUDITOR, état de l'écouteur et ports publiés par Docker).
+- audit/baseline.md : constat et verdict par contrôle, correspondance V01 à V09, observations.
+
+Résultats
+| Verdict | Contrôles | Nombre |
+|---|---|---|
+| Conforme | SEC-05, SEC-08, SEC-13, SEC-16, SEC-17 | 5 |
+| À justifier | SEC-07 | 1 |
+| Non conforme | SEC-01, SEC-02, SEC-03, SEC-04, SEC-06, SEC-09, SEC-10, SEC-11, SEC-12, SEC-14, SEC-15, SEC-18 | 12 |
+
+Taux de conformité initial : 5 / 18 = 27,8 %. Les neuf vulnérabilités injectées V01 à V09 sont toutes détectées par la baseline.
+
+Problèmes et résolutions
+- ORA-00942 sur DBA_USERS_WITH_DEFPWD. Cause : SELECT_CATALOG_ROLE ne couvre pas cette vue. Solution : GRANT SELECT sur cette seule vue à SEC_AUDITOR, ajouté au script 01.
+- Accents illisibles dans la sortie. Cause : SQLcl en UTF-8, console PowerShell en OEM. Solution : console passée en UTF-8 avant l'exécution.
+- SEC-14 et SEC-15 sans aucune politique d'audit. Doute entre droits insuffisants et vrai constat. Solution : recoupé en SYSDBA, aucune politique active, constat confirmé.
+- SEC-12 non conforme aussi pour BANK_PROFILE. Cause : il hérite du profil DEFAULT (réutilisation, complexité). À traiter dans le durcissement H06.
+
+Décisions
+- Droit minimal sur une seule vue plutôt qu'un rôle DBA pour SEC_AUDITOR (moindre privilège).
+- Les comptes créés par Oracle (PDBADMIN, SYS, SYSTEM, SYSRAC) sont à justifier et non à corriger.
+
+Preuves
+docs/evidence/baseline_requetes.txt, docs/evidence/14_baseline_requetes_1.png à 14_baseline_requetes_4.png, audit/baseline.md.
+
+Suite
+Contrôle qualité de la baseline (valeur attendue par contrôle, cohérence des indicateurs), puis phase 5 : audit AVANT.
 Jour 8 - mardi 8 décembre
 
 Fait :
@@ -177,3 +205,4 @@ Jour 12 - samedi 12 décembre (marge)
 Fait :
 Problèmes :
 Décisions :
+

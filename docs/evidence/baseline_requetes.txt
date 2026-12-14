@@ -1,0 +1,233 @@
+﻿##### SEC-01 : comptes inutilises (jamais connectes ou inactifs depuis 90 jours)
+
+[1mUSERNAME[m        [1mACCOUNT_STATUS[m    [1mLAST_LOGIN[m    
+_______________ _________________ _____________ 
+OLD_EMPLOYEE    OPEN                            
+PDBADMIN        OPEN                            
+SCOTT           OPEN                            
+TEST_DBA        OPEN                            
+
+4 lignes sélectionnées. 
+
+##### SEC-02 : etat des comptes non maintenus par Oracle
+
+[1mUSERNAME[m        [1mACCOUNT_STATUS[m    [1mAUTHENTICATION_TYPE[m    [1mPROFILE[m              
+_______________ _________________ ______________________ ____________________ 
+BANK_APP        OPEN              PASSWORD               BANK_PROFILE         
+BANK_MANAGER    OPEN              PASSWORD               BANK_PROFILE         
+BANK_OWNER      OPEN              NONE                   DEFAULT              
+OLD_EMPLOYEE    OPEN              PASSWORD               BANK_WEAK_PROFILE    
+PDBADMIN        OPEN              PASSWORD               DEFAULT              
+SCOTT           OPEN              PASSWORD               BANK_WEAK_PROFILE    
+SEC_AUDITOR     OPEN              PASSWORD               DEFAULT              
+TEST_DBA        OPEN              PASSWORD               BANK_WEAK_PROFILE    
+
+8 lignes sélectionnées. 
+
+##### SEC-03 : comptes par defaut ouverts et mots de passe par defaut
+
+[1mUSERNAME[m    [1mACCOUNT_STATUS[m    
+___________ _________________ 
+SYS         OPEN              
+SYSRAC      OPEN              
+SYSTEM      OPEN              
+
+3 lignes sélectionnées. 
+
+
+[1mUSERNAME[m    
+___________ 
+SCOTT       
+
+1 ligne sélectionnée. 
+
+##### SEC-04 : role DBA accorde a des comptes non Oracle
+
+[1mGRANTEE[m     [1mGRANTED_ROLE[m    [1mADMIN_OPTION[m    
+___________ _______________ _______________ 
+TEST_DBA    DBA             NO              
+
+1 ligne sélectionnée. 
+
+##### SEC-05 : privileges systeme dangereux accordes directement
+
+
+0 lignes sélectionnées. 
+
+##### SEC-06 : privileges contenant ANY
+
+[1mGRANTEE[m     [1mPRIVILEGE[m           [1mADMIN_OPTION[m    
+___________ ___________________ _______________ 
+BANK_APP    SELECT ANY TABLE    NO              
+
+1 ligne sélectionnée. 
+
+##### SEC-07 : roles accordes avec ADMIN OPTION
+
+[1mGRANTEE[m     [1mGRANTED_ROLE[m    
+___________ _______________ 
+PDBADMIN    PDB_DBA         
+
+1 ligne sélectionnée. 
+
+##### SEC-08 : privileges objet accordes avec GRANT OPTION
+
+
+0 lignes sélectionnées. 
+
+##### SEC-09 : privileges accordes a PUBLIC sur les schemas applicatifs
+
+[1mOWNER[m         [1mTABLE_NAME[m    [1mPRIVILEGE[m    
+_____________ _____________ ____________ 
+BANK_OWNER    CUSTOMERS     SELECT       
+
+1 ligne sélectionnée. 
+
+##### SEC-10 : tentatives de connexion echouees (profils utilises)
+
+[1mPROFILE[m              [1mRESOURCE_NAME[m            [1mLIMIT[m        
+____________________ ________________________ ____________ 
+BANK_PROFILE         FAILED_LOGIN_ATTEMPTS    5            
+BANK_WEAK_PROFILE    FAILED_LOGIN_ATTEMPTS    UNLIMITED    
+DEFAULT              FAILED_LOGIN_ATTEMPTS    UNLIMITED    
+
+3 lignes sélectionnées. 
+
+##### SEC-11 : duree de vie du mot de passe
+
+[1mPROFILE[m              [1mRESOURCE_NAME[m         [1mLIMIT[m        
+____________________ _____________________ ____________ 
+BANK_PROFILE         PASSWORD_LIFE_TIME    90           
+BANK_WEAK_PROFILE    PASSWORD_LIFE_TIME    UNLIMITED    
+DEFAULT              PASSWORD_LIFE_TIME    UNLIMITED    
+
+3 lignes sélectionnées. 
+
+##### SEC-12 : reutilisation et complexite du mot de passe
+
+[1mPROFILE[m              [1mRESOURCE_NAME[m               [1mLIMIT[m        
+____________________ ___________________________ ____________ 
+BANK_PROFILE         PASSWORD_REUSE_MAX          DEFAULT      
+BANK_PROFILE         PASSWORD_REUSE_TIME         DEFAULT      
+BANK_PROFILE         PASSWORD_VERIFY_FUNCTION    DEFAULT      
+BANK_WEAK_PROFILE    PASSWORD_REUSE_MAX          DEFAULT      
+BANK_WEAK_PROFILE    PASSWORD_REUSE_TIME         DEFAULT      
+BANK_WEAK_PROFILE    PASSWORD_VERIFY_FUNCTION    NULL         
+DEFAULT              PASSWORD_REUSE_MAX          UNLIMITED    
+DEFAULT              PASSWORD_REUSE_TIME         UNLIMITED    
+DEFAULT              PASSWORD_VERIFY_FUNCTION    NULL         
+
+9 lignes sélectionnées. 
+
+##### SEC-13 : audit unifie disponible
+
+[1mPARAMETER[m           [1mVALUE[m    
+___________________ ________ 
+Unified Auditing    TRUE     
+
+1 ligne sélectionnée. 
+
+##### SEC-14 : audit des connexions echouees (politique et evenements)
+
+
+0 lignes sélectionnées. 
+
+
+   [1mNB_ECHECS_CONNEXION[m 
+______________________ 
+                     0 
+
+1 ligne sélectionnée. 
+
+##### SEC-15 : audit des actions administratives (politiques actives et politiques sur BANK_OWNER)
+
+
+0 lignes sélectionnées. 
+
+
+
+0 lignes sélectionnées. 
+
+##### SEC-16 : exposition de l ecouteur (partie SQL, partie systeme dans run_baseline.ps1)
+
+[1mNAME[m               [1mVALUE[m                               
+__________________ ___________________________________ 
+dispatchers        (PROTOCOL=TCP) (SERVICE=FREEXDB)    
+local_listener                                         
+remote_listener                                        
+
+3 lignes sélectionnées. 
+
+##### SEC-17 : services Oracle exposes (ports publies dans run_baseline.ps1)
+
+[1mNAME[m        [1mNETWORK_NAME[m    
+___________ _______________ 
+freepdb1    freepdb1        
+
+1 ligne sélectionnée. 
+
+##### SEC-18 : parametres sensibles, wallet et chiffrement des tablespaces
+
+[1mNAME[m                                [1mVALUE[m        
+___________________________________ ____________ 
+audit_sys_operations                FALSE        
+audit_trail                         NONE         
+os_roles                            FALSE        
+remote_login_passwordfile           EXCLUSIVE    
+sec_max_failed_login_attempts       3            
+sec_return_server_release_banner    FALSE        
+
+6 lignes sélectionnées. 
+
+
+[1mWRL_TYPE[m    [1mSTATUS[m           [1mWALLET_TYPE[m    
+___________ ________________ ______________ 
+FILE        NOT_AVAILABLE    UNKNOWN        
+
+1 ligne sélectionnée. 
+
+
+[1mTABLESPACE_NAME[m    [1mENCRYPTED[m    
+__________________ ____________ 
+SYSAUX             NO           
+SYSTEM             NO           
+TEMP               NO           
+UNDOTBS1           NO           
+USERS              NO           
+
+5 lignes sélectionnées. 
+
+##### SEC-16 (systeme) : etat de l ecouteur (lsnrctl status)
+
+LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 14-DEC-2026 22:09:35
+
+Copyright (c) 1991, 2026, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=IPC)(KEY=EXTPROC_FOR_FREE)))
+STATUS of the LISTENER
+------------------------
+Alias                     LISTENER
+Version                   TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+Start Date                14-DEC-2026 15:04:47
+Uptime                    0 days 7 hr. 4 min. 48 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Default Service           FREE
+Listener Parameter File   /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+Listener Log File         /opt/oracle/diag/tnslsnr/61c6b8dd5254/listener/alert/log.xml
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=61c6b8dd5254)(PORT=1521)))
+Services Summary...
+Service "5a4cdd399cf90ffbe0632600010a057a" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "FREE" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "FREEXDB" has 1 instance(s).
+  Instance "FREE", status READY, has 0 handler(s) for this service...
+Service "freepdb1" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+The command completed successfully
+##### SEC-17 (systeme) : ports publies par Docker
+1521/tcp -> 127.0.0.1:1521
