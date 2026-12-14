@@ -6,26 +6,26 @@ Résultat : 5 contrôles conformes, 1 à justifier, 12 non conformes sur 18.
 
 ## 1. Résultats par contrôle
 
-| Contrôle | Constat | Verdict |
-|---|---|---|
-| SEC-01 Comptes inutilisés | OLD_EMPLOYEE, SCOTT, TEST_DBA et PDBADMIN ne se sont jamais connectés | Non conforme |
-| SEC-02 État des comptes | 8 comptes applicatifs ouverts ; SCOTT, OLD_EMPLOYEE et TEST_DBA ne sont pas justifiés | Non conforme |
-| SEC-03 Comptes par défaut | SCOTT a un mot de passe par défaut ; SYS, SYSTEM et SYSRAC sont ouverts (normal) | Non conforme |
-| SEC-04 Rôle DBA | TEST_DBA possède le rôle DBA | Non conforme |
-| SEC-05 Privilèges dangereux | Aucun privilège dangereux accordé directement (hors comptes Oracle) | Conforme |
-| SEC-06 Privilèges ANY | BANK_APP possède SELECT ANY TABLE | Non conforme |
-| SEC-07 ADMIN OPTION | PDBADMIN détient PDB_DBA avec ADMIN OPTION (compte créé par Oracle) | À justifier |
-| SEC-08 GRANT OPTION | Aucun privilège objet délégable | Conforme |
-| SEC-09 Droits de PUBLIC | PUBLIC peut lire BANK_OWNER.CUSTOMERS | Non conforme |
-| SEC-10 Tentatives échouées | BANK_PROFILE = 5 ; BANK_WEAK_PROFILE et DEFAULT = UNLIMITED | Non conforme |
-| SEC-11 Durée de vie du mot de passe | BANK_PROFILE = 90 jours ; BANK_WEAK_PROFILE et DEFAULT = UNLIMITED | Non conforme |
-| SEC-12 Réutilisation et complexité | Aucune fonction de vérification (NULL) et réutilisation illimitée dans DEFAULT et BANK_WEAK_PROFILE ; BANK_PROFILE en hérite | Non conforme |
-| SEC-13 Audit unifié | Unified Auditing = TRUE | Conforme |
-| SEC-14 Connexions échouées auditées | Aucune politique d'audit activée, ORA_LOGON_FAILURES incluse | Non conforme |
-| SEC-15 Actions administratives auditées | Aucune politique activée, aucune sur BANK_OWNER | Non conforme |
-| SEC-16 Écouteur | Un seul point d'écoute TCP 1521 ; port Docker lié à 127.0.0.1 | Conforme |
-| SEC-17 Ports et services | Seul le port 1521 est publié, sur 127.0.0.1 ; service freepdb1 | Conforme |
-| SEC-18 Paramètres sensibles | audit_sys_operations = FALSE ; wallet NOT_AVAILABLE ; tablespace USERS non chiffré | Non conforme |
+| Contrôle | Constat | Valeur attendue | Verdict |
+|---|---|---|---|
+| SEC-01 Comptes inutilisés | OLD_EMPLOYEE, SCOTT, TEST_DBA et PDBADMIN ne se sont jamais connectés | Aucun compte inutilisé ouvert | Non conforme |
+| SEC-02 État des comptes | 8 comptes applicatifs ouverts ; SCOTT, OLD_EMPLOYEE et TEST_DBA ne sont pas justifiés | Aucun compte ouvert sans justification | Non conforme |
+| SEC-03 Comptes par défaut | SCOTT a un mot de passe par défaut ; SYS, SYSTEM et SYSRAC sont ouverts (normal) | Comptes par défaut inutilisés verrouillés, aucun mot de passe par défaut | Non conforme |
+| SEC-04 Rôle DBA | TEST_DBA possède le rôle DBA | Rôle DBA réservé à l'administration autorisée (0 compte applicatif) | Non conforme |
+| SEC-05 Privilèges dangereux | Aucun privilège dangereux accordé directement (hors comptes Oracle) | Aucun privilège administratif injustifié | Conforme |
+| SEC-06 Privilèges ANY | BANK_APP possède SELECT ANY TABLE | Aucun privilège ANY injustifié sur les comptes applicatifs | Non conforme |
+| SEC-07 ADMIN OPTION | PDBADMIN détient PDB_DBA avec ADMIN OPTION (compte créé par Oracle) | Aucune délégation ADMIN OPTION injustifiée | À justifier |
+| SEC-08 GRANT OPTION | Aucun privilège objet délégable | Aucune délégation GRANT OPTION injustifiée | Conforme |
+| SEC-09 Droits de PUBLIC | PUBLIC peut lire BANK_OWNER.CUSTOMERS | Aucun objet applicatif sensible exposé à PUBLIC | Non conforme |
+| SEC-10 Tentatives échouées | BANK_PROFILE = 5 ; BANK_WEAK_PROFILE et DEFAULT = UNLIMITED | FAILED_LOGIN_ATTEMPTS de 5 au maximum pour chaque profil utilisé | Non conforme |
+| SEC-11 Durée de vie du mot de passe | BANK_PROFILE = 90 jours ; BANK_WEAK_PROFILE et DEFAULT = UNLIMITED | PASSWORD_LIFE_TIME de 90 jours au maximum pour chaque profil utilisé | Non conforme |
+| SEC-12 Réutilisation et complexité | Aucune fonction de vérification (NULL) et réutilisation illimitée dans DEFAULT et BANK_WEAK_PROFILE ; BANK_PROFILE en hérite | Réutilisation limitée et fonction de vérification active | Non conforme |
+| SEC-13 Audit unifié | Unified Auditing = TRUE | Audit unifié disponible (TRUE) | Conforme |
+| SEC-14 Connexions échouées auditées | Aucune politique d'audit activée, ORA_LOGON_FAILURES incluse | Les connexions échouées sont enregistrées (politique active) | Non conforme |
+| SEC-15 Actions administratives auditées | Aucune politique activée, aucune sur BANK_OWNER | Les actions administratives sont enregistrées (politiques actives, dont BANK_OWNER) | Non conforme |
+| SEC-16 Écouteur | Un seul point d'écoute TCP 1521 ; port Docker lié à 127.0.0.1 | Écouteur exposé uniquement sur les interfaces nécessaires | Conforme |
+| SEC-17 Ports et services | Seul le port 1521 est publié, sur 127.0.0.1 ; service freepdb1 | Seuls les ports et services nécessaires sont exposés | Conforme |
+| SEC-18 Paramètres sensibles | audit_sys_operations = FALSE ; wallet NOT_AVAILABLE ; tablespace USERS non chiffré | Paramètres sensibles justifiés (audit_sys_operations = TRUE, chiffrement ou risque résiduel documenté) | Non conforme |
 
 ## 2. Correspondance vulnérabilités, contrôles internes et catalogue officiel
 
@@ -51,4 +51,21 @@ Résultat : 5 contrôles conformes, 1 à justifier, 12 non conformes sur 18.
 ## 4. Rejouer la baseline
 
 powershell -ExecutionPolicy Bypass -File audit\run_baseline.ps1
+
+
+## 5. Valeurs de départ des indicateurs
+
+| Indicateur | Valeur de départ | Cible après durcissement |
+|---|---|---|
+| K1 Taux de conformité global | 5 / 18 = 27,8 % | au moins 90 % |
+| K2 Comptes (SEC-01 à SEC-03) | 0 / 3 = 0 % | pas de catégorie sous 80 % |
+| K2 Privilèges (SEC-04 à SEC-09) | 2 / 6 = 33,3 % | pas de catégorie sous 80 % |
+| K2 Authentification (SEC-10 à SEC-12) | 0 / 3 = 0 % | pas de catégorie sous 80 % |
+| K2 Audit (SEC-13 à SEC-15) | 1 / 3 = 33,3 % | pas de catégorie sous 80 % |
+| K2 Réseau (SEC-16 et SEC-17) | 2 / 2 = 100 % | pas de catégorie sous 80 % |
+| K2 Configuration (SEC-18) | 0 / 1 = 0 % | pas de catégorie sous 80 % |
+| K3 Constats critiques et élevés | 3 critiques et 3 élevés (provisoire, avant la matrice de risques) | 0 critique, 0 élevé non justifié |
+| K4 Comptes à privilèges excessifs | 2 (TEST_DBA : rôle DBA ; BANK_APP : SELECT ANY TABLE) | 0 |
+
+Règle : un contrôle à justifier n'est pas compté comme conforme tant qu'il n'est pas justifié.
 

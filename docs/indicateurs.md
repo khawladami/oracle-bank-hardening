@@ -1,4 +1,4 @@
-# Indicateurs de mesure (définis avant les tests)
+﻿# Indicateurs de mesure (définis avant les tests)
 
 Le sujet exige de définir les indicateurs **avant** de tester. Les cibles ci-dessous sont des
 propositions à ajuster avant l'audit initial (jour 6), puis à figer. Ne pas les modifier après
@@ -9,7 +9,7 @@ avoir vu les résultats.
 | K1 | Taux de conformité global | contrôles conformes / contrôles évalués x 100 | au moins 90 % (100 % pour les contrôles critiques) | `results/avant.json`, `results/apres.json` |
 | K2 | Taux de conformité par catégorie | idem, par catégorie (comptes, privilèges, authentification, audit, réseau, configuration) | pas de catégorie sous 80 % | JSON + tableau comparatif |
 | K3 | Non-conformités critiques et élevées | nombre de constats classés Critique ou Élevé | 0 critique, 0 élevé non justifié | matrice de risques |
-| K4 | Comptes avec privilèges excessifs | nombre de comptes avec rôle `DBA`, privilèges `ANY` ou `GRANT ANY` hors liste autorisée | 0 | scripts C04, C05, C06 |
+| K4 | Comptes avec privilèges excessifs | nombre de comptes avec rôle `DBA`, privilèges `ANY` ou `GRANT ANY` hors liste autorisée | 0 | contrôles SEC-04, SEC-05, SEC-06 |
 | K5 | Tentatives d'accès non autorisées bloquées | tentatives refusées / tentatives lancées | 100 % | scripts `tests/` |
 | K6 | Tentatives tracées dans l'audit | événements trouvés dans la piste d'audit / tentatives lancées | 100 % | requête sur la piste d'audit unifiée |
 | K7 | Répétabilité | résultats identiques sur 3 exécutions consécutives | 3 sur 3 | `tests/` |
@@ -22,3 +22,4 @@ avoir vu les résultats.
 - Impact : 1 (négligeable) à 5 (catastrophique).
 - Probabilité : 1 (rare) à 5 (quasi certaine).
 - Score = impact x probabilité. Niveaux : Faible (1 à 4), Moyen (5 à 9), Élevé (10 à 15), Critique (16 à 25).
+

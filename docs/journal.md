@@ -170,6 +170,7 @@ Problèmes et résolutions
 Décisions
 - Droit minimal sur une seule vue plutôt qu'un rôle DBA pour SEC_AUDITOR (moindre privilège).
 - Les comptes créés par Oracle (PDBADMIN, SYS, SYSTEM, SYSRAC) sont à justifier et non à corriger.
+- Indicateur K4 : seule la référence de la source est corrigée (scripts C04, C05, C06 remplacés par les contrôles SEC-04, SEC-05, SEC-06) ; formule et cible inchangées.
 
 Preuves
 docs/evidence/baseline_requetes.txt, docs/evidence/14_baseline_requetes_1.png à 14_baseline_requetes_4.png, audit/baseline.md.
@@ -205,4 +206,5 @@ Jour 12 - samedi 12 décembre (marge)
 Fait :
 Problèmes :
 Décisions :
+
 
