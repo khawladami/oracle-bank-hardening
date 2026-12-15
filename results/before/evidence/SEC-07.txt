@@ -1,0 +1,10 @@
+Controle : SEC-07 - Roles avec ADMIN OPTION
+Valeur attendue : Aucune delegation ADMIN OPTION injustifiee
+Date : 2026-12-16T00:20:26+01:00
+Source : audit/sql/SEC-07.sql
+Requete ou commande :
+SELECT grantee AS finding, granted_role AS detail FROM dba_role_privs WHERE admin_option = 'YES' AND grantee NOT IN (SELECT username FROM dba_users WHERE oracle_maintained = 'Y') AND grantee NOT IN (SELECT role FROM dba_roles WHERE oracle_maintained = 'Y') ORDER BY grantee, granted_role
+
+Lignes renvoyees : 1
+  PDBADMIN | PDB_DBA  [a justifier : role PDB_DBA avec ADMIN OPTION cree par Oracle, a justifier]
+Statut : A_JUSTIFIER

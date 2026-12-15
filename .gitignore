@@ -15,3 +15,5 @@ __pycache__/
 *.log
 .vscode/
 .idea/
+
+!results/**/full_audit.log
