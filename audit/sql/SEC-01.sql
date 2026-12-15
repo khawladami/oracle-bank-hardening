@@ -1,0 +1,1 @@
+SELECT username AS finding, account_status AS detail FROM dba_users WHERE oracle_maintained = 'N' AND authentication_type <> 'NONE' AND (last_login IS NULL OR last_login < SYSTIMESTAMP - INTERVAL '90' DAY) ORDER BY username;

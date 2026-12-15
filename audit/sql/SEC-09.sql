@@ -1,0 +1,1 @@
+SELECT owner || '.' || table_name AS finding, privilege AS detail FROM dba_tab_privs WHERE grantee = 'PUBLIC' AND owner IN (SELECT username FROM dba_users WHERE oracle_maintained = 'N') ORDER BY owner, table_name, privilege;

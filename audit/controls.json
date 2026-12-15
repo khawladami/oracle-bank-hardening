@@ -1,0 +1,176 @@
+[
+ {
+  "id": "SEC-01",
+  "category": "Comptes",
+  "title": "Comptes inutilises",
+  "expected": "Aucun compte inutilise ouvert",
+  "sql": "SEC-01.sql",
+  "allowed": {
+   "PDBADMIN": "compte administrateur de PDB cree par Oracle"
+  },
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-02",
+  "category": "Comptes",
+  "title": "Etat des comptes",
+  "expected": "Aucun compte ouvert sans justification",
+  "sql": "SEC-02.sql",
+  "allowed": {
+   "BANK_OWNER": "proprietaire du schema, sans authentification",
+   "BANK_APP": "compte applicatif legitime",
+   "BANK_MANAGER": "compte metier legitime",
+   "SEC_AUDITOR": "compte d'audit a moindre privilege",
+   "PDBADMIN": "compte administrateur de PDB cree par Oracle"
+  },
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-03",
+  "category": "Comptes",
+  "title": "Comptes par defaut",
+  "expected": "Comptes par defaut inutilises verrouilles, aucun mot de passe par defaut",
+  "sql": "SEC-03.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-04",
+  "category": "Privileges",
+  "title": "Role DBA",
+  "expected": "Role DBA reserve a l'administration autorisee",
+  "sql": "SEC-04.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-05",
+  "category": "Privileges",
+  "title": "Privileges systeme dangereux",
+  "expected": "Aucun privilege administratif injustifie",
+  "sql": "SEC-05.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-06",
+  "category": "Privileges",
+  "title": "Privileges ANY",
+  "expected": "Aucun privilege ANY injustifie sur les comptes applicatifs",
+  "sql": "SEC-06.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-07",
+  "category": "Privileges",
+  "title": "Roles avec ADMIN OPTION",
+  "expected": "Aucune delegation ADMIN OPTION injustifiee",
+  "sql": "SEC-07.sql",
+  "allowed": {},
+  "justifiable": {
+   "PDBADMIN": "role PDB_DBA avec ADMIN OPTION cree par Oracle, a justifier"
+  }
+ },
+ {
+  "id": "SEC-08",
+  "category": "Privileges",
+  "title": "Privileges objet avec GRANT OPTION",
+  "expected": "Aucune delegation GRANT OPTION injustifiee",
+  "sql": "SEC-08.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-09",
+  "category": "Privileges",
+  "title": "Droits accordes a PUBLIC",
+  "expected": "Aucun objet applicatif sensible expose a PUBLIC",
+  "sql": "SEC-09.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-10",
+  "category": "Authentification",
+  "title": "Tentatives de connexion echouees",
+  "expected": "FAILED_LOGIN_ATTEMPTS de 5 au maximum pour chaque profil utilise",
+  "sql": "SEC-10.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-11",
+  "category": "Authentification",
+  "title": "Duree de vie du mot de passe",
+  "expected": "PASSWORD_LIFE_TIME de 90 jours au maximum pour chaque profil utilise",
+  "sql": "SEC-11.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-12",
+  "category": "Authentification",
+  "title": "Reutilisation et complexite du mot de passe",
+  "expected": "Reutilisation limitee et fonction de verification active",
+  "sql": "SEC-12.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-13",
+  "category": "Audit",
+  "title": "Audit unifie disponible",
+  "expected": "Audit unifie disponible (TRUE)",
+  "sql": "SEC-13.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-14",
+  "category": "Audit",
+  "title": "Audit des connexions echouees",
+  "expected": "Les connexions echouees sont enregistrees (politique active)",
+  "sql": "SEC-14.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-15",
+  "category": "Audit",
+  "title": "Audit des actions administratives",
+  "expected": "Les actions administratives sont enregistrees (politiques actives, dont BANK_OWNER)",
+  "sql": "SEC-15.sql",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-16",
+  "category": "Reseau",
+  "title": "Exposition de l'ecouteur",
+  "expected": "Ecouteur expose uniquement sur les interfaces necessaires",
+  "type": "listener_exposure",
+  "sql": "",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-17",
+  "category": "Reseau",
+  "title": "Ports et services exposes",
+  "expected": "Seuls les ports et services necessaires sont exposes",
+  "type": "published_ports",
+  "sql": "",
+  "allowed": {},
+  "justifiable": {}
+ },
+ {
+  "id": "SEC-18",
+  "category": "Configuration",
+  "title": "Parametres sensibles et chiffrement",
+  "expected": "Parametres sensibles justifies (audit_sys_operations = TRUE, chiffrement ou risque residuel documente)",
+  "sql": "SEC-18.sql",
+  "allowed": {},
+  "justifiable": {}
+ }
+]

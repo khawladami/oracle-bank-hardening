@@ -1,0 +1,1 @@
+SELECT p.profile AS finding, 'FAILED_LOGIN_ATTEMPTS = ' || p.limit AS detail FROM dba_profiles p WHERE p.resource_name = 'FAILED_LOGIN_ATTEMPTS' AND p.profile IN (SELECT profile FROM dba_users WHERE oracle_maintained = 'N') AND (p.limit = 'UNLIMITED' OR CASE WHEN REGEXP_LIKE(p.limit, '^[0-9]+$') THEN TO_NUMBER(p.limit) ELSE 0 END > 5) ORDER BY p.profile;
