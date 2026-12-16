@@ -142,7 +142,7 @@ Ranger les scripts de test dans setup/.
 - Mots de passe uniquement dans .env, jamais dans Git.
 - SCOTT/tiger conservé volontairement (V01), à documenter comme exception.
 
-Jour 7 - Phase 4 : baseline de sécurité
+Jour 7 -14 décembre 2026 -Phase 4 : baseline de sécurité
 
 Objectif
 Établir l'état de référence de la base cible avant tout durcissement : 18 contrôles du catalogue officiel (SEC-01 à SEC-18), exécutés en lecture seule avec le compte SEC_AUDITOR.
@@ -177,34 +177,20 @@ docs/evidence/baseline_requetes.txt, docs/evidence/14_baseline_requetes_1.png à
 
 Suite
 Contrôle qualité de la baseline (valeur attendue par contrôle, cohérence des indicateurs), puis phase 5 : audit AVANT.
-Jour 8 - mardi 8 décembre
 
-Fait :
-Problèmes :
-Décisions :
+## Jour 8 — mardi 15 décembre (phase 5 : audit « avant »)
 
-Jour 9 - mercredi 9 décembre
-
-Fait :
-Problèmes :
-Décisions :
-
-Jour 10 - jeudi 10 décembre
-
-Fait :
-Problèmes :
-Décisions :
-
-Jour 11 - vendredi 11 décembre
-
-Fait :
-Problèmes :
-Décisions :
-
-Jour 12 - samedi 12 décembre (marge)
-
-Fait :
-Problèmes :
-Décisions :
-
+Fait : 
+Scripts d'audit SEC-01 à SEC-18 et orchestrateur run_audit.py, règles figées
+avant l'audit initial (commit 67054e6). 
+Audit « avant » exécuté : 18 contrôles,5 conformes, 12 non conformes, 1 à justifier (SEC-07, PDBADMIN), conformité initiale
+27,8 %. 
+Résultats dans results/before (controls.json, controls.csv, full_audit.log,
+18 fichiers de preuve). Commit 2fb5b24, tag audit-avant, poussé sur GitHub.
+Problèmes : 
+full_audit.log ignoré par la règle *.log du .gitignore ; ajout de
+l'exception !results/**/full_audit.log pour le versionner.
+Décisions : 
+résultats figés par le tag audit-avant (jamais réécrits) ; les faux
+positifs seront traités à part en phase 6, sans modifier results/before.
 
