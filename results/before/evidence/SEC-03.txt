@@ -1,6 +1,6 @@
 Controle : SEC-03 - Comptes par defaut
 Valeur attendue : Comptes par defaut inutilises verrouilles, aucun mot de passe par defaut
-Date : 2026-12-16T00:20:26+01:00
+Date : 2026-12-17T22:25:24+01:00
 Source : audit/sql/SEC-03.sql
 Requete ou commande :
 SELECT username AS finding, 'compte Oracle ouvert' AS detail FROM dba_users WHERE oracle_maintained = 'Y' AND account_status = 'OPEN' AND username NOT IN ('SYS', 'SYSTEM', 'SYSRAC') UNION ALL SELECT username, 'mot de passe par defaut' FROM dba_users_with_defpwd ORDER BY 1

@@ -1,6 +1,6 @@
 Controle : SEC-12 - Reutilisation et complexite du mot de passe
 Valeur attendue : Reutilisation limitee et fonction de verification active
-Date : 2026-12-16T00:20:27+01:00
+Date : 2026-12-17T22:25:28+01:00
 Source : audit/sql/SEC-12.sql
 Requete ou commande :
 WITH eff AS (SELECT p.profile, p.resource_name, CASE WHEN p.limit = 'DEFAULT' THEN d.limit ELSE p.limit END AS lim FROM dba_profiles p JOIN dba_profiles d ON d.profile = 'DEFAULT' AND d.resource_name = p.resource_name WHERE p.profile IN (SELECT profile FROM dba_users WHERE oracle_maintained = 'N')) SELECT profile AS finding, 'PASSWORD_VERIFY_FUNCTION absente' AS detail FROM eff WHERE resource_name = 'PASSWORD_VERIFY_FUNCTION' AND lim = 'NULL' UNION ALL SELECT profile, 'reutilisation du mot de passe illimitee' FROM (SELECT profile, MAX(CASE WHEN resource_name = 'PASSWORD_REUSE_TIME' THEN lim END) AS t, MAX(CASE WHEN resource_name = 'PASSWORD_REUSE_MAX' THEN lim END) AS m FROM eff GROUP BY profile) WHERE t = 'UNLIMITED' AND m = 'UNLIMITED' ORDER BY 1, 2

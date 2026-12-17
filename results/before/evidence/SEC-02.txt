@@ -1,6 +1,6 @@
 Controle : SEC-02 - Etat des comptes
 Valeur attendue : Aucun compte ouvert sans justification
-Date : 2026-12-16T00:20:26+01:00
+Date : 2026-12-17T22:25:24+01:00
 Source : audit/sql/SEC-02.sql
 Requete ou commande :
 SELECT username AS finding, profile AS detail FROM dba_users WHERE oracle_maintained = 'N' AND account_status = 'OPEN' ORDER BY username

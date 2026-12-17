@@ -1,6 +1,6 @@
 Controle : SEC-09 - Droits accordes a PUBLIC
 Valeur attendue : Aucun objet applicatif sensible expose a PUBLIC
-Date : 2026-12-16T00:20:27+01:00
+Date : 2026-12-17T22:25:28+01:00
 Source : audit/sql/SEC-09.sql
 Requete ou commande :
 SELECT owner || '.' || table_name AS finding, privilege AS detail FROM dba_tab_privs WHERE grantee = 'PUBLIC' AND owner IN (SELECT username FROM dba_users WHERE oracle_maintained = 'N') ORDER BY owner, table_name, privilege

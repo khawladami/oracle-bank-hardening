@@ -1,7 +1,7 @@
 {
   "meta": {
-    "started_at": "2026-12-16T00:20:23+01:00",
-    "finished_at": "2026-12-16T00:20:28+01:00",
+    "started_at": "2026-12-17T22:25:22+01:00",
+    "finished_at": "2026-12-17T22:25:29+01:00",
     "database": "23.26.3.0.0",
     "container": "FREEPDB1",
     "audit_user": "SEC_AUDITOR",
@@ -36,7 +36,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-01.sql",
       "evidence_file": "evidence/SEC-01.txt",
-      "duration_ms": 7
+      "duration_ms": 9
     },
     {
       "id": "SEC-02",
@@ -61,7 +61,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-02.sql",
       "evidence_file": "evidence/SEC-02.txt",
-      "duration_ms": 4
+      "duration_ms": 7
     },
     {
       "id": "SEC-03",
@@ -78,7 +78,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-03.sql",
       "evidence_file": "evidence/SEC-03.txt",
-      "duration_ms": 3
+      "duration_ms": 41
     },
     {
       "id": "SEC-04",
@@ -95,7 +95,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-04.sql",
       "evidence_file": "evidence/SEC-04.txt",
-      "duration_ms": 4
+      "duration_ms": 73
     },
     {
       "id": "SEC-05",
@@ -107,7 +107,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-05.sql",
       "evidence_file": "evidence/SEC-05.txt",
-      "duration_ms": 8
+      "duration_ms": 119
     },
     {
       "id": "SEC-06",
@@ -124,7 +124,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-06.sql",
       "evidence_file": "evidence/SEC-06.txt",
-      "duration_ms": 6
+      "duration_ms": 108
     },
     {
       "id": "SEC-07",
@@ -141,7 +141,7 @@
       ],
       "query_file": "audit/sql/SEC-07.sql",
       "evidence_file": "evidence/SEC-07.txt",
-      "duration_ms": 69
+      "duration_ms": 201
     },
     {
       "id": "SEC-08",
@@ -153,7 +153,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-08.sql",
       "evidence_file": "evidence/SEC-08.txt",
-      "duration_ms": 664
+      "duration_ms": 1942
     },
     {
       "id": "SEC-09",
@@ -170,7 +170,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-09.sql",
       "evidence_file": "evidence/SEC-09.txt",
-      "duration_ms": 658
+      "duration_ms": 1239
     },
     {
       "id": "SEC-10",
@@ -249,7 +249,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-12.sql",
       "evidence_file": "evidence/SEC-12.txt",
-      "duration_ms": 209
+      "duration_ms": 367
     },
     {
       "id": "SEC-13",
@@ -261,7 +261,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-13.sql",
       "evidence_file": "evidence/SEC-13.txt",
-      "duration_ms": 1
+      "duration_ms": 2
     },
     {
       "id": "SEC-14",
@@ -299,7 +299,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-15.sql",
       "evidence_file": "evidence/SEC-15.txt",
-      "duration_ms": 39
+      "duration_ms": 47
     },
     {
       "id": "SEC-16",
@@ -311,7 +311,7 @@
       "to_justify": [],
       "query_file": "commande systeme (docker port, lsnrctl status)",
       "evidence_file": "evidence/SEC-16.txt",
-      "duration_ms": 174
+      "duration_ms": 196
     },
     {
       "id": "SEC-17",
@@ -323,7 +323,7 @@
       "to_justify": [],
       "query_file": "commande systeme (docker port)",
       "evidence_file": "evidence/SEC-17.txt",
-      "duration_ms": 112
+      "duration_ms": 44
     },
     {
       "id": "SEC-18",
@@ -344,7 +344,7 @@
       "to_justify": [],
       "query_file": "audit/sql/SEC-18.sql",
       "evidence_file": "evidence/SEC-18.txt",
-      "duration_ms": 50
+      "duration_ms": 19
     }
   ]
 }
