@@ -194,3 +194,25 @@ Décisions :
 résultats figés par le tag audit-avant (jamais réécrits) ; les faux
 positifs seront traités à part en phase 6, sans modifier results/before.
 
+
+## Jour 9 - jeudi 17 décembre (phase 6 : non-conformités et risques)
+
+Fait :
+Règle SEC-01 corrigée (ajout de account_status = 'OPEN') : les comptes verrouillés ne sont plus signalés. Audit relancé : résultats identiques (5 conformes, 1 à justifier, 12 non conformes, 27,8 %). results/before régénéré, commit 1bdd11e, tag audit-avant-v2 (le tag audit-avant est conservé).
+Tri des constats dans docs/non_conformites.md : 12 vrais problèmes, aucun faux positif, 1 exception justifiée (SEC-07, PDBADMIN).
+Matrice de risques docs/risk_assessment_matrix.csv : 10 risques (3 critiques, 3 élevés, 3 moyens, 1 faible), score = probabilité x impact calculé par script.
+Plan de remédiation docs/remediation_plan.csv : 10 actions avec priorité, responsable, date, scripts de durcissement, de retour arrière et de vérification, risque résiduel.
+Échelle des niveaux de risque de docs/indicateurs.md alignée sur l'énoncé (Élevé 10 à 16, Critique 17 à 25) ; aucune cible K modifiée. Baseline copiée dans docs/security_baseline.md (FR-01).
+
+Problèmes :
+Règle SEC-01 trop large : elle ignorait le statut du compte, donc verrouiller un compte ne l'aurait jamais rendue conforme. Corrigée avant tout durcissement.
+Écart d'échelle entre mon document (16 = critique) et l'énoncé (16 = élevé) ; aucun score concerné, échelle alignée.
+Noms de fichiers : l'énoncé impose docs/risk_assessment_matrix.csv, docs/remediation_plan.csv et sql/hardening/SEC-xx_*.sql, différents de ma checklist initiale ; l'énoncé fait foi.
+
+Décisions :
+Les résultats AVANT n'ont pas changé de statut ; la régénération de results/before est tracée par le tag audit-avant-v2.
+Scripts de durcissement nommés d'après l'énoncé (SEC-xx_nom.sql) à la place de H01 à H10.
+Chiffrement TDE du tablespace USERS : tenté seulement si le temps le permet, sinon risque résiduel documenté (R-09).
+
+Suite :
+Phase 7 : écrire les scripts sql/hardening et sql/rollback, les appliquer par ordre de priorité, conserver les preuves.

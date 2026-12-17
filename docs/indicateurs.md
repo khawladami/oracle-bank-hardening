@@ -1,4 +1,4 @@
-﻿# Indicateurs de mesure (définis avant les tests)
+# Indicateurs de mesure (définis avant les tests)
 
 Le sujet exige de définir les indicateurs **avant** de tester. Les cibles ci-dessous sont des
 propositions à ajuster avant l'audit initial (jour 6), puis à figer. Ne pas les modifier après
@@ -21,5 +21,5 @@ avoir vu les résultats.
 
 - Impact : 1 (négligeable) à 5 (catastrophique).
 - Probabilité : 1 (rare) à 5 (quasi certaine).
-- Score = impact x probabilité. Niveaux : Faible (1 à 4), Moyen (5 à 9), Élevé (10 à 15), Critique (16 à 25).
+- Score = impact x probabilité. Niveaux : Faible (1 à 4), Moyen (5 à 9), Élevé (10 à 16), Critique (17 à 25).
 
