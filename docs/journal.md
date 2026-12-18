@@ -214,5 +214,35 @@ Les résultats AVANT n'ont pas changé de statut ; la régénération de results
 Scripts de durcissement nommés d'après l'énoncé (SEC-xx_nom.sql) à la place de H01 à H10.
 Chiffrement TDE du tablespace USERS : tenté seulement si le temps le permet, sinon risque résiduel documenté (R-09).
 
-Suite :
-Phase 7 : écrire les scripts sql/hardening et sql/rollback, les appliquer par ordre de priorité, conserver les preuves.
+## Jour 10 - vendredi 18 décembre 2026 (phase 7 : durcissement)
+
+Fait :
+- 10 scripts de durcissement (sql/hardening), 10 de retour arrière (sql/rollback),
+  9 tests (sql/tests), lanceurs tools/apply_hardening.ps1 et rollback_all.ps1.
+- Cycle validé : durcissement appliqué (audit : 17 conformes sur 18, 94,4 %,
+  12 différences avec l'avant), retour arrière complet puis audit identique à
+  l'avant (0 différence), réapplication propre.
+- Preuves : docs/evidence/hardening_application.txt, rollback_application.txt,
+  audit_apres_essai, audit_apres_rollback.
+
+Problèmes et solutions :
+- SEC-06 : le script fourni ajoutait des droits directs à BANK_APP en plus de
+  son rôle. La vérification des droits avant durcissement a montré que
+  BANK_APP_ROLE suffit : seul REVOKE SELECT ANY TABLE a été conservé.
+- ORA-01109 (database not open) : audit lancé trop tôt après le redémarrage du
+  conteneur. Solution : vérifier que la base répond avant d'auditer.
+- Les tests SEC-01 et SEC-02 listent les comptes autorisés (PDBADMIN, comptes
+  applicatifs et d'audit) ; l'audit officiel les ignore, d'où CONFORME.
+- Console PowerShell désordonnée par du texte collé pendant l'exécution :
+  Ctrl+C puis cls.
+
+Décisions :
+- TDE du tablespace USERS non appliqué (portefeuille et clé maître requis) :
+  risque résiduel R-09 documenté.
+- audit_sys_operations réglé depuis CDB$ROOT (paramètre de toute l'instance),
+  les autres correctifs sont appliqués dans FREEPDB1.
+- SCOTT : mot de passe aléatoire puis verrouillage, plutôt que suppression,
+  pour garder un retour arrière simple.
+
+Suite : phase 8, audit APRÈS officiel (results/after), comparaison,
+tests d'attaque, répétabilité.
