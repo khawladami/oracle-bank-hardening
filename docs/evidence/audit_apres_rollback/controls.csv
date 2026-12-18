@@ -1,0 +1,19 @@
+﻿id,category,title,status,violations,to_justify,expected,findings
+SEC-01,Comptes,Comptes inutilises,NON_CONFORME,3,0,Aucun compte inutilise ouvert,OLD_EMPLOYEE (OPEN); SCOTT (OPEN); TEST_DBA (OPEN)
+SEC-02,Comptes,Etat des comptes,NON_CONFORME,3,0,Aucun compte ouvert sans justification,OLD_EMPLOYEE (BANK_WEAK_PROFILE); SCOTT (BANK_WEAK_PROFILE); TEST_DBA (BANK_WEAK_PROFILE)
+SEC-03,Comptes,Comptes par defaut,NON_CONFORME,1,0,"Comptes par defaut inutilises verrouilles, aucun mot de passe par defaut",SCOTT (mot de passe par defaut)
+SEC-04,Privileges,Role DBA,NON_CONFORME,1,0,Role DBA reserve a l'administration autorisee,TEST_DBA (DBA)
+SEC-05,Privileges,Privileges systeme dangereux,CONFORME,0,0,Aucun privilege administratif injustifie,
+SEC-06,Privileges,Privileges ANY,NON_CONFORME,1,0,Aucun privilege ANY injustifie sur les comptes applicatifs,BANK_APP (SELECT ANY TABLE)
+SEC-07,Privileges,Roles avec ADMIN OPTION,A_JUSTIFIER,0,1,Aucune delegation ADMIN OPTION injustifiee,PDBADMIN (PDB_DBA)
+SEC-08,Privileges,Privileges objet avec GRANT OPTION,CONFORME,0,0,Aucune delegation GRANT OPTION injustifiee,
+SEC-09,Privileges,Droits accordes a PUBLIC,NON_CONFORME,1,0,Aucun objet applicatif sensible expose a PUBLIC,BANK_OWNER.CUSTOMERS (SELECT)
+SEC-10,Authentification,Tentatives de connexion echouees,NON_CONFORME,2,0,FAILED_LOGIN_ATTEMPTS de 5 au maximum pour chaque profil utilise,BANK_WEAK_PROFILE (FAILED_LOGIN_ATTEMPTS = UNLIMITED); DEFAULT (FAILED_LOGIN_ATTEMPTS = UNLIMITED)
+SEC-11,Authentification,Duree de vie du mot de passe,NON_CONFORME,2,0,PASSWORD_LIFE_TIME de 90 jours au maximum pour chaque profil utilise,BANK_WEAK_PROFILE (PASSWORD_LIFE_TIME = UNLIMITED); DEFAULT (PASSWORD_LIFE_TIME = UNLIMITED)
+SEC-12,Authentification,Reutilisation et complexite du mot de passe,NON_CONFORME,6,0,Reutilisation limitee et fonction de verification active,BANK_PROFILE (PASSWORD_VERIFY_FUNCTION absente); BANK_PROFILE (reutilisation du mot de passe illimitee); BANK_WEAK_PROFILE (PASSWORD_VERIFY_FUNCTION absente); BANK_WEAK_PROFILE (reutilisation du mot de passe illimitee); DEFAULT (PASSWORD_VERIFY_FUNCTION absente); DEFAULT (reutilisation du mot de passe illimitee)
+SEC-13,Audit,Audit unifie disponible,CONFORME,0,0,Audit unifie disponible (TRUE),
+SEC-14,Audit,Audit des connexions echouees,NON_CONFORME,1,0,Les connexions echouees sont enregistrees (politique active),ORA_LOGON_FAILURES (politique non activee)
+SEC-15,Audit,Audit des actions administratives,NON_CONFORME,2,0,"Les actions administratives sont enregistrees (politiques actives, dont BANK_OWNER)",BANK_OWNER (aucune politique d audit active sur les objets du schema); ORA_SECURECONFIG / ORA_ACCOUNT_MGMT (aucune politique administrative activee)
+SEC-16,Reseau,Exposition de l'ecouteur,CONFORME,0,0,Ecouteur expose uniquement sur les interfaces necessaires,
+SEC-17,Reseau,Ports et services exposes,CONFORME,0,0,Seuls les ports et services necessaires sont exposes,
+SEC-18,Configuration,Parametres sensibles et chiffrement,NON_CONFORME,2,0,"Parametres sensibles justifies (audit_sys_operations = TRUE, chiffrement ou risque residuel documente)",USERS (tablespace non chiffre); audit_sys_operations (valeur FALSE (attendu TRUE))

@@ -1,0 +1,264 @@
+﻿Rollback applied 2026-12-18T20:01:01 commit baeca95
+=== sql\rollback\SEC-18_restore_lab_sys_audit.sql ===
+    ==== SEC-18 : audit_sys_operations = FALSE (needs restart) (rollback) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    CDB$ROOT
+    -- Before
+    
+    NAME
+    --------------------------------------------------------------------------------
+    VALUE
+    --------------------------------------------------------------------------------
+    audit_sys_operations
+    TRUE
+    
+    -- After (stored value, active after restart)
+    
+    NAME
+    --------------------------------------------------------------------------------
+    VALUE
+    --------------------------------------------------------------------------------
+    audit_sys_operations
+    FALSE
+    
+
+=== sql\rollback\SEC-07_restore_lab_admin_option.sql ===
+    ==== SEC-07 : restore ADMIN OPTION for PDBADMIN (rollback) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    GRANTEE
+    --------------------------------------------------------------------------------
+    GRANTED ADM
+    ------- ---
+    PDBADMIN
+    PDB_DBA NO
+    
+    -- After
+    
+    GRANTEE
+    --------------------------------------------------------------------------------
+    GRANTED ADM
+    ------- ---
+    PDBADMIN
+    PDB_DBA YES
+    
+
+=== sql\rollback\SEC-01_unlock_lab_accounts.sql ===
+    ==== SEC-01 : unlock lab accounts (rollback) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    ACCOUNT_STATUS
+    --------------------------------
+    OLD_EMPLOYEE
+    LOCKED
+    
+    SCOTT
+    LOCKED
+    
+    TEST_DBA
+    LOCKED
+    
+    -- After
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    ACCOUNT_STATUS
+    --------------------------------
+    OLD_EMPLOYEE
+    OPEN
+    
+    SCOTT
+    OPEN
+    
+    TEST_DBA
+    OPEN
+    
+
+=== sql\rollback\SEC-15_disable_lab_audit.sql ===
+    ==== SEC-15 : disable lab audit policies (rollback) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    POLICY_NAME
+    --------------------------------------------------------------------------------
+    BANK_OWNER_OBJECTS_POL
+    ORA_ACCOUNT_MGMT
+    ORA_LOGON_FAILURES
+    ORA_SECURECONFIG
+    -- After
+
+=== sql\rollback\SEC-10_restore_previous_profile.sql ===
+    ==== SEC-10 : restore previous weak profile (rollback) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    BANK_APP
+    BANK_PROFILE
+    
+    BANK_MANAGER
+    BANK_PROFILE
+    
+    BANK_OWNER
+    BANK_PROFILE
+    
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    OLD_EMPLOYEE
+    BANK_PROFILE
+    
+    PDBADMIN
+    BANK_PROFILE
+    
+    SCOTT
+    BANK_PROFILE
+    
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    SEC_AUDITOR
+    BANK_PROFILE
+    
+    TEST_DBA
+    BANK_PROFILE
+    
+    -- After
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    BANK_APP
+    BANK_PROFILE
+    
+    BANK_MANAGER
+    BANK_PROFILE
+    
+    BANK_OWNER
+    DEFAULT
+    
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    OLD_EMPLOYEE
+    BANK_WEAK_PROFILE
+    
+    PDBADMIN
+    DEFAULT
+    
+    SCOTT
+    BANK_WEAK_PROFILE
+    
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    SEC_AUDITOR
+    DEFAULT
+    
+    TEST_DBA
+    BANK_WEAK_PROFILE
+    
+
+=== sql\rollback\SEC-06_restore_lab_privileges.sql ===
+    ==== SEC-06 : restore SELECT ANY TABLE for BANK_APP (rollback) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    GRANTEE  PRIVILEGE
+    -------- ----------------------------------------
+    BANK_APP CREATE SESSION
+    -- After
+    
+    GRANTEE  PRIVILEGE
+    -------- ----------------------------------------
+    BANK_APP CREATE SESSION
+    BANK_APP SELECT ANY TABLE
+
+=== sql\rollback\SEC-09_restore_lab_public_select.sql ===
+    ==== SEC-09 : restore PUBLIC SELECT on CUSTOMERS (rollback) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    -- After
+    
+    TABLE_NAME
+    --------------------------------------------------------------------------------
+    PRIVILEGE
+    ----------------------------------------
+    CUSTOMERS
+    SELECT
+    
+
+=== sql\rollback\SEC-04_restore_lab_dba.sql ===
+    ==== SEC-04 : restore DBA for TEST_DBA (rollback) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    -- After
+    
+    GRANTEE
+    --------------------------------------------------------------------------------
+    GRANTED_ROLE
+    --------------------------------------------------------------------------------
+    TEST_DBA
+    DBA
+    
+
+=== sql\rollback\SEC-03_restore_lab_default_account.sql ===
+    ==== SEC-03 : restore SCOTT lab password (rollback) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    ACCOUNT_STATUS
+    --------------------------------
+    SCOTT
+    OPEN
+    
+    -- After
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    SCOTT
+

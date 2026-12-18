@@ -1,0 +1,44 @@
+Controle : SEC-16 - Exposition de l'ecouteur
+Valeur attendue : Ecouteur expose uniquement sur les interfaces necessaires
+Date : 2026-12-18T17:53:30+01:00
+Source : commande systeme (docker port, lsnrctl status)
+Requete ou commande :
+docker port oracle-bank
+1521/tcp -> 127.0.0.1:1521
+
+docker exec oracle-bank lsnrctl status
+
+LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 18-DEC-2026 17:53:31
+
+Copyright (c) 1991, 2026, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=IPC)(KEY=EXTPROC_FOR_FREE)))
+STATUS of the LISTENER
+------------------------
+Alias                     LISTENER
+Version                   TNSLSNR for Linux: Version 23.26.3.0.0 - Production
+Start Date                18-DEC-2026 14:29:20
+Uptime                    0 days 3 hr. 24 min. 10 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Default Service           FREE
+Listener Parameter File   /opt/oracle/product/26ai/dbhomeFree/network/admin/listener.ora
+Listener Log File         /opt/oracle/diag/tnslsnr/61c6b8dd5254/listener/alert/log.xml
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC_FOR_FREE)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=61c6b8dd5254)(PORT=1521)))
+Services Summary...
+Service "5a4cdd399cf90ffbe0632600010a057a" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "FREE" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "FREEXDB" has 1 instance(s).
+  Instance "FREE", status READY, has 0 handler(s) for this service...
+Service "freepdb1" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+The command completed successfully
+
+
+Lignes renvoyees : 0
+Statut : CONFORME

@@ -1,0 +1,302 @@
+﻿Hardening applied 2026-12-18T20:12:05 commit baeca95
+=== sql\hardening\SEC-03_secure_default_account.sql ===
+    ==== SEC-03 : secure SCOTT default password (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    SCOTT
+    -- After (no row expected)
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    ACCOUNT_STATUS
+    --------------------------------
+    SCOTT
+    LOCKED
+    
+
+=== sql\hardening\SEC-04_revoke_dba.sql ===
+    ==== SEC-04 : revoke DBA from TEST_DBA (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    GRANTEE
+    --------------------------------------------------------------------------------
+    GRANTED_ROLE
+    --------------------------------------------------------------------------------
+    TEST_DBA
+    DBA
+    
+    -- After
+
+=== sql\hardening\SEC-09_revoke_public_select.sql ===
+    ==== SEC-09 : revoke PUBLIC access to bank tables (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    TABLE_NAME
+    --------------------------------------------------------------------------------
+    PRIVILEGE
+    ----------------------------------------
+    CUSTOMERS
+    SELECT
+    
+    -- After (no row expected)
+
+=== sql\hardening\SEC-06_revoke_any_privileges.sql ===
+    ==== SEC-06 : revoke SELECT ANY TABLE from BANK_APP (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    GRANTEE  PRIVILEGE
+    -------- ----------------------------------------
+    BANK_APP CREATE SESSION
+    BANK_APP SELECT ANY TABLE
+    -- After
+    
+    GRANTEE  PRIVILEGE
+    -------- ----------------------------------------
+    BANK_APP CREATE SESSION
+
+=== sql\hardening\SEC-10_create_secure_profile.sql ===
+    ==== SEC-10 : secure password profile (also SEC-11, SEC-12) (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    BANK_APP
+    BANK_PROFILE
+    
+    BANK_MANAGER
+    BANK_PROFILE
+    
+    BANK_OWNER
+    DEFAULT
+    
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    OLD_EMPLOYEE
+    BANK_WEAK_PROFILE
+    
+    PDBADMIN
+    DEFAULT
+    
+    SCOTT
+    BANK_WEAK_PROFILE
+    
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    SEC_AUDITOR
+    DEFAULT
+    
+    TEST_DBA
+    BANK_WEAK_PROFILE
+    
+    -- After
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    BANK_APP
+    BANK_PROFILE
+    
+    BANK_MANAGER
+    BANK_PROFILE
+    
+    BANK_OWNER
+    BANK_PROFILE
+    
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    OLD_EMPLOYEE
+    BANK_PROFILE
+    
+    PDBADMIN
+    BANK_PROFILE
+    
+    SCOTT
+    BANK_PROFILE
+    
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    PROFILE
+    --------------------------------------------------------------------------------
+    SEC_AUDITOR
+    BANK_PROFILE
+    
+    TEST_DBA
+    BANK_PROFILE
+    
+    
+    RESOURCE_NAME
+    --------------------------------
+    LIMIT
+    --------------------------------------------------------------------------------
+    FAILED_LOGIN_ATTEMPTS
+    5
+    
+    PASSWORD_LIFE_TIME
+    90
+    
+    PASSWORD_REUSE_MAX
+    5
+    
+    
+    RESOURCE_NAME
+    --------------------------------
+    LIMIT
+    --------------------------------------------------------------------------------
+    PASSWORD_REUSE_TIME
+    UNLIMITED
+    
+    PASSWORD_VERIFY_FUNCTION
+    BANK_PWD_VERIFY
+    
+
+=== sql\hardening\SEC-15_enable_admin_audit.sql ===
+    ==== SEC-15 : enable unified audit policies (also SEC-14) (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    -- After
+    
+    POLICY_NAME
+    --------------------------------------------------------------------------------
+    BANK_OWNER_OBJECTS_POL
+    ORA_ACCOUNT_MGMT
+    ORA_LOGON_FAILURES
+    ORA_SECURECONFIG
+
+=== sql\hardening\SEC-01_lock_unused_accounts.sql ===
+    ==== SEC-01 : lock unused accounts (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    ACCOUNT_STATUS
+    --------------------------------
+    OLD_EMPLOYEE
+    OPEN
+    
+    SCOTT
+    LOCKED
+    
+    TEST_DBA
+    OPEN
+    
+    -- After
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    ACCOUNT_STATUS
+    --------------------------------
+    OLD_EMPLOYEE
+    LOCKED
+    
+    SCOTT
+    LOCKED
+    
+    TEST_DBA
+    LOCKED
+    
+
+=== sql\hardening\SEC-07_remove_admin_option.sql ===
+    ==== SEC-07 : remove ADMIN OPTION from PDBADMIN (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    
+    GRANTEE
+    --------------------------------------------------------------------------------
+    GRANTED ADM
+    ------- ---
+    PDBADMIN
+    PDB_DBA YES
+    
+    -- After
+    
+    GRANTEE
+    --------------------------------------------------------------------------------
+    GRANTED ADM
+    ------- ---
+    PDBADMIN
+    PDB_DBA NO
+    
+
+=== sql\hardening\SEC-18_enable_sys_audit.sql ===
+    ==== SEC-18 : audit_sys_operations = TRUE (needs restart) (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    CDB$ROOT
+    -- Before
+    
+    NAME
+    --------------------------------------------------------------------------------
+    VALUE
+    --------------------------------------------------------------------------------
+    audit_sys_operations
+    FALSE
+    
+    -- After (stored value, active after restart)
+    
+    NAME
+    --------------------------------------------------------------------------------
+    VALUE
+    --------------------------------------------------------------------------------
+    audit_sys_operations
+    TRUE
+    
+
+=== sql\hardening\SEC-18_encrypt_users_tablespace.sql ===
+    ==== SEC-18 : TDE for USERS tablespace (NOT APPLIED: residual risk R-09) (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Current state only. TDE needs a wallet and a master key; not applied in this lab.
+    
+    TABLESPACE_NAME 	       ENC
+    ------------------------------ ---
+    USERS			       NO
+    -- Residual risk R-09 documented in docs/remediation_plan.csv
+

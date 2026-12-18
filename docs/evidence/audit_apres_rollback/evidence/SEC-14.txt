@@ -1,0 +1,10 @@
+Controle : SEC-14 - Audit des connexions echouees
+Valeur attendue : Les connexions echouees sont enregistrees (politique active)
+Date : 2026-12-18T20:05:48+01:00
+Source : audit/sql/SEC-14.sql
+Requete ou commande :
+SELECT 'ORA_LOGON_FAILURES' AS finding, 'politique non activee' AS detail FROM dual WHERE NOT EXISTS (SELECT 1 FROM audit_unified_enabled_policies WHERE policy_name = 'ORA_LOGON_FAILURES')
+
+Lignes renvoyees : 1
+  ORA_LOGON_FAILURES | politique non activee  [INFRACTION]
+Statut : NON_CONFORME
