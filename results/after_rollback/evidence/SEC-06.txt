@@ -1,0 +1,9 @@
+Controle : SEC-06 - Privileges ANY
+Valeur attendue : Aucun privilege ANY injustifie sur les comptes applicatifs
+Date : 2026-12-19T19:35:07+01:00
+Source : audit/sql/SEC-06.sql
+Requete ou commande :
+SELECT grantee AS finding, privilege AS detail FROM dba_sys_privs WHERE privilege LIKE '%ANY%' AND grantee NOT IN (SELECT username FROM dba_users WHERE oracle_maintained = 'Y') AND grantee NOT IN (SELECT role FROM dba_roles WHERE oracle_maintained = 'Y') ORDER BY grantee, privilege
+
+Lignes renvoyees : 0
+Statut : CONFORME

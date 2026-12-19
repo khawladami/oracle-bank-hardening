@@ -17,3 +17,4 @@ __pycache__/
 .idea/
 
 !results/**/full_audit.log
+~$*

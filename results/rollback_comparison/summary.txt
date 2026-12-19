@@ -1,0 +1,17 @@
+Before / after hardening - summary
+====================================
+
+                     before    after
+Controls evaluated       18       18
+Compliant                 5       17
+To justify                1        0
+Non-compliant            12        1
+Compliance rate (%)    27.8     94.4
+Findings (violations)    25        1
+
+Improved controls (12): SEC-01, SEC-02, SEC-03, SEC-04, SEC-06, SEC-07, SEC-09, SEC-10, SEC-11, SEC-12, SEC-14, SEC-15
+Regressed controls (0): -
+Unchanged status (6): SEC-05, SEC-08, SEC-13, SEC-16, SEC-17, SEC-18
+
+Still not compliant after hardening:
+  SEC-18 Parametres sensibles et chiffrement: findings 2 -> 1
