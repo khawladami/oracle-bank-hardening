@@ -1,0 +1,18 @@
+﻿Hardening applied 2026-12-19T17:49:44 commit 23aa8a7
+=== sql\hardening\SEC-03_secure_default_account.sql ===
+    ==== SEC-03 : secure SCOTT default password (hardening) ====
+    
+    CURRENT_CONTAINER
+    --------------------------------------------------------------------------------
+    FREEPDB1
+    -- Before
+    -- After (no row expected)
+    
+    USERNAME
+    --------------------------------------------------------------------------------
+    ACCOUNT_STATUS
+    --------------------------------
+    SCOTT
+    LOCKED
+    
+
