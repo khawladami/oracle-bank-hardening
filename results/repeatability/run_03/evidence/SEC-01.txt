@@ -1,0 +1,10 @@
+Controle : SEC-01 - Comptes inutilises
+Valeur attendue : Aucun compte inutilise ouvert
+Date : 2026-12-19T01:42:35+01:00
+Source : audit/sql/SEC-01.sql
+Requete ou commande :
+SELECT username AS finding, account_status AS detail FROM dba_users WHERE oracle_maintained = 'N' AND authentication_type <> 'NONE' AND account_status = 'OPEN' AND (last_login IS NULL OR last_login < SYSTIMESTAMP - INTERVAL '90' DAY) ORDER BY username
+
+Lignes renvoyees : 1
+  PDBADMIN | OPEN  [autorise : compte administrateur de PDB cree par Oracle]
+Statut : CONFORME

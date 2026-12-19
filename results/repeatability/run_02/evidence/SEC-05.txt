@@ -1,0 +1,9 @@
+Controle : SEC-05 - Privileges systeme dangereux
+Valeur attendue : Aucun privilege administratif injustifie
+Date : 2026-12-19T01:42:31+01:00
+Source : audit/sql/SEC-05.sql
+Requete ou commande :
+SELECT grantee AS finding, privilege AS detail FROM dba_sys_privs WHERE privilege IN ('ALTER SYSTEM', 'ALTER DATABASE', 'ALTER USER', 'CREATE USER', 'DROP USER', 'BECOME USER', 'GRANT ANY PRIVILEGE', 'GRANT ANY ROLE', 'GRANT ANY OBJECT PRIVILEGE', 'EXEMPT ACCESS POLICY', 'AUDIT SYSTEM', 'ADMINISTER KEY MANAGEMENT') AND grantee NOT IN (SELECT username FROM dba_users WHERE oracle_maintained = 'Y') AND grantee NOT IN (SELECT role FROM dba_roles WHERE oracle_maintained = 'Y') ORDER BY grantee, privilege
+
+Lignes renvoyees : 0
+Statut : CONFORME

@@ -1,0 +1,9 @@
+Controle : SEC-13 - Audit unifie disponible
+Valeur attendue : Audit unifie disponible (TRUE)
+Date : 2026-12-19T01:42:36+01:00
+Source : audit/sql/SEC-13.sql
+Requete ou commande :
+SELECT 'Unified Auditing' AS finding, 'audit unifie non disponible' AS detail FROM dual WHERE NOT EXISTS (SELECT 1 FROM v$option WHERE parameter = 'Unified Auditing' AND value = 'TRUE')
+
+Lignes renvoyees : 0
+Statut : CONFORME

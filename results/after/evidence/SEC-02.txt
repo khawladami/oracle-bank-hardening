@@ -1,0 +1,14 @@
+Controle : SEC-02 - Etat des comptes
+Valeur attendue : Aucun compte ouvert sans justification
+Date : 2026-12-19T00:15:33+01:00
+Source : audit/sql/SEC-02.sql
+Requete ou commande :
+SELECT username AS finding, profile AS detail FROM dba_users WHERE oracle_maintained = 'N' AND account_status = 'OPEN' ORDER BY username
+
+Lignes renvoyees : 5
+  BANK_APP | BANK_PROFILE  [autorise : compte applicatif legitime]
+  BANK_MANAGER | BANK_PROFILE  [autorise : compte metier legitime]
+  BANK_OWNER | BANK_PROFILE  [autorise : proprietaire du schema, sans authentification]
+  PDBADMIN | BANK_PROFILE  [autorise : compte administrateur de PDB cree par Oracle]
+  SEC_AUDITOR | BANK_PROFILE  [autorise : compte d'audit a moindre privilege]
+Statut : CONFORME

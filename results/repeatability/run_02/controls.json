@@ -1,0 +1,238 @@
+{
+  "meta": {
+    "started_at": "2026-12-19T01:42:28+01:00",
+    "finished_at": "2026-12-19T01:42:33+01:00",
+    "database": "23.26.3.0.0",
+    "container": "FREEPDB1",
+    "audit_user": "SEC_AUDITOR",
+    "controls_evaluated": 18,
+    "compliant": 17,
+    "to_justify": 0,
+    "non_compliant": 1,
+    "exceptions_to_justify": 0,
+    "compliance_rate_percent": 94.4
+  },
+  "controls": [
+    {
+      "id": "SEC-01",
+      "category": "Comptes",
+      "title": "Comptes inutilises",
+      "expected": "Aucun compte inutilise ouvert",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-01.sql",
+      "evidence_file": "evidence/SEC-01.txt",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-02",
+      "category": "Comptes",
+      "title": "Etat des comptes",
+      "expected": "Aucun compte ouvert sans justification",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-02.sql",
+      "evidence_file": "evidence/SEC-02.txt",
+      "duration_ms": 5
+    },
+    {
+      "id": "SEC-03",
+      "category": "Comptes",
+      "title": "Comptes par defaut",
+      "expected": "Comptes par defaut inutilises verrouilles, aucun mot de passe par defaut",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-03.sql",
+      "evidence_file": "evidence/SEC-03.txt",
+      "duration_ms": 2
+    },
+    {
+      "id": "SEC-04",
+      "category": "Privileges",
+      "title": "Role DBA",
+      "expected": "Role DBA reserve a l'administration autorisee",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-04.sql",
+      "evidence_file": "evidence/SEC-04.txt",
+      "duration_ms": 4
+    },
+    {
+      "id": "SEC-05",
+      "category": "Privileges",
+      "title": "Privileges systeme dangereux",
+      "expected": "Aucun privilege administratif injustifie",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-05.sql",
+      "evidence_file": "evidence/SEC-05.txt",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-06",
+      "category": "Privileges",
+      "title": "Privileges ANY",
+      "expected": "Aucun privilege ANY injustifie sur les comptes applicatifs",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-06.sql",
+      "evidence_file": "evidence/SEC-06.txt",
+      "duration_ms": 7
+    },
+    {
+      "id": "SEC-07",
+      "category": "Privileges",
+      "title": "Roles avec ADMIN OPTION",
+      "expected": "Aucune delegation ADMIN OPTION injustifiee",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-07.sql",
+      "evidence_file": "evidence/SEC-07.txt",
+      "duration_ms": 71
+    },
+    {
+      "id": "SEC-08",
+      "category": "Privileges",
+      "title": "Privileges objet avec GRANT OPTION",
+      "expected": "Aucune delegation GRANT OPTION injustifiee",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-08.sql",
+      "evidence_file": "evidence/SEC-08.txt",
+      "duration_ms": 710
+    },
+    {
+      "id": "SEC-09",
+      "category": "Privileges",
+      "title": "Droits accordes a PUBLIC",
+      "expected": "Aucun objet applicatif sensible expose a PUBLIC",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-09.sql",
+      "evidence_file": "evidence/SEC-09.txt",
+      "duration_ms": 904
+    },
+    {
+      "id": "SEC-10",
+      "category": "Authentification",
+      "title": "Tentatives de connexion echouees",
+      "expected": "FAILED_LOGIN_ATTEMPTS de 5 au maximum pour chaque profil utilise",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-10.sql",
+      "evidence_file": "evidence/SEC-10.txt",
+      "duration_ms": 4
+    },
+    {
+      "id": "SEC-11",
+      "category": "Authentification",
+      "title": "Duree de vie du mot de passe",
+      "expected": "PASSWORD_LIFE_TIME de 90 jours au maximum pour chaque profil utilise",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-11.sql",
+      "evidence_file": "evidence/SEC-11.txt",
+      "duration_ms": 3
+    },
+    {
+      "id": "SEC-12",
+      "category": "Authentification",
+      "title": "Reutilisation et complexite du mot de passe",
+      "expected": "Reutilisation limitee et fonction de verification active",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-12.sql",
+      "evidence_file": "evidence/SEC-12.txt",
+      "duration_ms": 321
+    },
+    {
+      "id": "SEC-13",
+      "category": "Audit",
+      "title": "Audit unifie disponible",
+      "expected": "Audit unifie disponible (TRUE)",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-13.sql",
+      "evidence_file": "evidence/SEC-13.txt",
+      "duration_ms": 2
+    },
+    {
+      "id": "SEC-14",
+      "category": "Audit",
+      "title": "Audit des connexions echouees",
+      "expected": "Les connexions echouees sont enregistrees (politique active)",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-14.sql",
+      "evidence_file": "evidence/SEC-14.txt",
+      "duration_ms": 2
+    },
+    {
+      "id": "SEC-15",
+      "category": "Audit",
+      "title": "Audit des actions administratives",
+      "expected": "Les actions administratives sont enregistrees (politiques actives, dont BANK_OWNER)",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-15.sql",
+      "evidence_file": "evidence/SEC-15.txt",
+      "duration_ms": 24
+    },
+    {
+      "id": "SEC-16",
+      "category": "Reseau",
+      "title": "Exposition de l'ecouteur",
+      "expected": "Ecouteur expose uniquement sur les interfaces necessaires",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "commande systeme (docker port, lsnrctl status)",
+      "evidence_file": "evidence/SEC-16.txt",
+      "duration_ms": 170
+    },
+    {
+      "id": "SEC-17",
+      "category": "Reseau",
+      "title": "Ports et services exposes",
+      "expected": "Seuls les ports et services necessaires sont exposes",
+      "status": "CONFORME",
+      "violations": [],
+      "to_justify": [],
+      "query_file": "commande systeme (docker port)",
+      "evidence_file": "evidence/SEC-17.txt",
+      "duration_ms": 42
+    },
+    {
+      "id": "SEC-18",
+      "category": "Configuration",
+      "title": "Parametres sensibles et chiffrement",
+      "expected": "Parametres sensibles justifies (audit_sys_operations = TRUE, chiffrement ou risque residuel documente)",
+      "status": "NON_CONFORME",
+      "violations": [
+        {
+          "finding": "USERS",
+          "detail": "tablespace non chiffre"
+        }
+      ],
+      "to_justify": [],
+      "query_file": "audit/sql/SEC-18.sql",
+      "evidence_file": "evidence/SEC-18.txt",
+      "duration_ms": 15
+    }
+  ]
+}

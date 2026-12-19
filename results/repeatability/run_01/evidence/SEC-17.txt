@@ -1,0 +1,11 @@
+Controle : SEC-17 - Ports et services exposes
+Valeur attendue : Seuls les ports et services necessaires sont exposes
+Date : 2026-12-19T01:42:28+01:00
+Source : commande systeme (docker port)
+Requete ou commande :
+docker port oracle-bank
+1521/tcp -> 127.0.0.1:1521
+
+
+Lignes renvoyees : 0
+Statut : CONFORME

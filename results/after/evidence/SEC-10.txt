@@ -1,0 +1,9 @@
+Controle : SEC-10 - Tentatives de connexion echouees
+Valeur attendue : FAILED_LOGIN_ATTEMPTS de 5 au maximum pour chaque profil utilise
+Date : 2026-12-19T00:15:35+01:00
+Source : audit/sql/SEC-10.sql
+Requete ou commande :
+SELECT p.profile AS finding, 'FAILED_LOGIN_ATTEMPTS = ' || p.limit AS detail FROM dba_profiles p WHERE p.resource_name = 'FAILED_LOGIN_ATTEMPTS' AND p.profile IN (SELECT profile FROM dba_users WHERE oracle_maintained = 'N') AND (p.limit = 'UNLIMITED' OR CASE WHEN REGEXP_LIKE(p.limit, '^[0-9]+$') THEN TO_NUMBER(p.limit) ELSE 0 END > 5) ORDER BY p.profile
+
+Lignes renvoyees : 0
+Statut : CONFORME

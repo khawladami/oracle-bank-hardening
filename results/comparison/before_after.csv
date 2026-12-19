@@ -1,0 +1,19 @@
+﻿control_id,category,title,status_before,status_after,findings_before,findings_after,change
+SEC-01,Comptes,Comptes inutilises,NON_CONFORME,CONFORME,3,0,IMPROVED
+SEC-02,Comptes,Etat des comptes,NON_CONFORME,CONFORME,3,0,IMPROVED
+SEC-03,Comptes,Comptes par defaut,NON_CONFORME,CONFORME,1,0,IMPROVED
+SEC-04,Privileges,Role DBA,NON_CONFORME,CONFORME,1,0,IMPROVED
+SEC-05,Privileges,Privileges systeme dangereux,CONFORME,CONFORME,0,0,UNCHANGED
+SEC-06,Privileges,Privileges ANY,NON_CONFORME,CONFORME,1,0,IMPROVED
+SEC-07,Privileges,Roles avec ADMIN OPTION,A_JUSTIFIER,CONFORME,1,0,IMPROVED
+SEC-08,Privileges,Privileges objet avec GRANT OPTION,CONFORME,CONFORME,0,0,UNCHANGED
+SEC-09,Privileges,Droits accordes a PUBLIC,NON_CONFORME,CONFORME,1,0,IMPROVED
+SEC-10,Authentification,Tentatives de connexion echouees,NON_CONFORME,CONFORME,2,0,IMPROVED
+SEC-11,Authentification,Duree de vie du mot de passe,NON_CONFORME,CONFORME,2,0,IMPROVED
+SEC-12,Authentification,Reutilisation et complexite du mot de passe,NON_CONFORME,CONFORME,6,0,IMPROVED
+SEC-13,Audit,Audit unifie disponible,CONFORME,CONFORME,0,0,UNCHANGED
+SEC-14,Audit,Audit des connexions echouees,NON_CONFORME,CONFORME,1,0,IMPROVED
+SEC-15,Audit,Audit des actions administratives,NON_CONFORME,CONFORME,2,0,IMPROVED
+SEC-16,Reseau,Exposition de l'ecouteur,CONFORME,CONFORME,0,0,UNCHANGED
+SEC-17,Reseau,Ports et services exposes,CONFORME,CONFORME,0,0,UNCHANGED
+SEC-18,Configuration,Parametres sensibles et chiffrement,NON_CONFORME,NON_CONFORME,2,1,UNCHANGED

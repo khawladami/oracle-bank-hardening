@@ -1,0 +1,9 @@
+Controle : SEC-15 - Audit des actions administratives
+Valeur attendue : Les actions administratives sont enregistrees (politiques actives, dont BANK_OWNER)
+Date : 2026-12-19T01:42:36+01:00
+Source : audit/sql/SEC-15.sql
+Requete ou commande :
+SELECT 'ORA_SECURECONFIG / ORA_ACCOUNT_MGMT' AS finding, 'aucune politique administrative activee' AS detail FROM dual WHERE NOT EXISTS (SELECT 1 FROM audit_unified_enabled_policies WHERE policy_name IN ('ORA_SECURECONFIG', 'ORA_ACCOUNT_MGMT')) UNION ALL SELECT 'BANK_OWNER', 'aucune politique d audit active sur les objets du schema' FROM dual WHERE NOT EXISTS (SELECT 1 FROM audit_unified_policies u JOIN audit_unified_enabled_policies e ON e.policy_name = u.policy_name WHERE u.object_schema = 'BANK_OWNER') ORDER BY 1
+
+Lignes renvoyees : 0
+Statut : CONFORME

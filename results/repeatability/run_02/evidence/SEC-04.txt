@@ -1,0 +1,9 @@
+Controle : SEC-04 - Role DBA
+Valeur attendue : Role DBA reserve a l'administration autorisee
+Date : 2026-12-19T01:42:31+01:00
+Source : audit/sql/SEC-04.sql
+Requete ou commande :
+SELECT grantee AS finding, granted_role AS detail FROM dba_role_privs WHERE granted_role = 'DBA' AND grantee NOT IN (SELECT username FROM dba_users WHERE oracle_maintained = 'Y') ORDER BY grantee
+
+Lignes renvoyees : 0
+Statut : CONFORME

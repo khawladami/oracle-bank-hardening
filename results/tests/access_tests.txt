@@ -1,0 +1,14 @@
+Access tests on the hardened database
+11 passed, 0 failed, 0 skipped, 11 total
+
+T-P01  BANK_APP      PASS     reads CUSTOMERS, ACCOUNTS and TRANSACTIONS | values [300, 480, 1440]
+T-P02  BANK_MANAGER  PASS     reads CUSTOMERS, ACCOUNTS and TRANSACTIONS | values [300, 480, 1440]
+T-P03  BANK_APP      PASS     keeps SELECT and UPDATE on ACCOUNTS through its role | privileges SELECT,UPDATE
+T-P04  SEC_AUDITOR   PASS     can still read the data dictionary for the audit | values [39]
+T-N01  BANK_APP      PASS     cannot read SYS.USER$ (SELECT ANY TABLE removed) | ORA-00942
+T-N02  BANK_MANAGER  PASS     cannot insert into CUSTOMERS (read-only role) | ORA-41900
+T-N03  BANK_APP      PASS     cannot create objects (CREATE TABLE) | ORA-01031
+T-N04  SEC_AUDITOR   PASS     cannot read CUSTOMERS (PUBLIC grant removed) | ORA-00942
+T-N05  OLD_EMPLOYEE  PASS     login refused (account locked) | ORA-28000
+T-N06  TEST_DBA      PASS     login refused (account locked) | ORA-28000
+T-N07  SCOTT         PASS     login refused with the default password | ORA-28000
