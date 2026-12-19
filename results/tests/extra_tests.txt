@@ -1,0 +1,10 @@
+Extra security tests on the hardened database
+7 passed, 0 failed, 0 skipped, 7 total
+
+E-01  T-N02       PASS     creates a user after DBA was revoked | ORA-01031
+E-02  T-N05       PASS     account locks after repeated invalid passwords | valid login OK; wrong passwords -> ORA-01017,ORA-01017,ORA-01017,ORA-01017,ORA-01017,ORA-28000,ORA-28000; correct password after lock -> ORA-28000; status LOCKED(TIMED); FAILED_LOGIN_ATTEMPTS 5
+E-03  audit / K6  PASS     failed logons of E-02 are in UNIFIED_AUDIT_TRAIL | found 8 of 8 failed logons for LPF6FBBB | rc=1017 policy=ORA_LOGON_FAILURES; rc=28000 policy=ORA_LOGON_FAILURES
+E-04  T-N06       PASS     grants a privilege or role to BANK_APP | object grant -> ORA-01031; role grant -> ORA-01932
+E-05  T-N04       PASS     reads SYS.USER$ (unauthorized table) | ORA-00942
+E-06  NET-11      PASS     port 1521 from the LAN address | 127.0.0.1:1521 reachable; LAN address 192.168.x.x:1521 not reachable
+E-07  state       PASS     lab left in its hardened state | TEST_DBA LOCKED, no probe account left, BANK_APP has no direct grant
