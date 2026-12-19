@@ -244,5 +244,25 @@ Décisions :
 - SCOTT : mot de passe aléatoire puis verrouillage, plutôt que suppression,
   pour garder un retour arrière simple.
 
-Suite : phase 8, audit APRÈS officiel (results/after), comparaison,
-tests d'attaque, répétabilité.
+## Jour 11 - samedi 19 décembre 2026 (phase 8 : audit après, tests, répétabilité)
+
+Fait :
+- Audit « après » officiel exécuté dans results/after : 17 conformes sur 18, 0 à justifier, 1 non conforme (SEC-18), taux 94,4 % contre 27,8 % avant ; infractions 25 -> 1.
+- Comparaison automatique (tools/compare_before_after.py) : 12 contrôles améliorés, 0 régression, 6 inchangés (SEC-05, 08, 13, 16, 17, 18). Fichiers dans results/comparison.
+- 11 tests d'accès (tests/run_access_tests.py) : 4 positifs, 7 négatifs, 11 réussis.
+- Piste d'audit validée (tests/check_audit_trail.py) : A1 connexions échouées, A2 CREATE ROLE / GRANT / REVOKE / DROP ROLE, A3 SELECT sur BANK_OWNER : 3 réussis sur 3.
+- Répétabilité : 3 exécutions identiques à results/after (statuts, nombre d'infractions, taux) ; résultat dans results/repeatability/comparison.txt.
+- Commit 9039d97, tag audit-apres, poussé sur GitHub.
+
+Problèmes et solutions :
+- matplotlib non installable sur le PC (pip : aucune distribution trouvée) : les deux graphiques ont été produits dans un autre environnement Python puis copiés dans results/comparison.
+- T-N02 : l'INSERT de BANK_MANAGER est refusé avec ORA-41900 et non ORA-01031 comme prévu. Le refus est confirmé ; le code attendu du test a été corrigé.
+- Push GitHub : plusieurs échecs (connexion coupée, erreur 408). Diagnostic : réseau instable ; réessayé plus tard avec succès.
+
+Décisions :
+- SEC-18 reste non conforme : risque résiduel R-09 accepté (TDE non appliqué, portefeuille et clé maître requis).
+- Tests à ajouter pour couvrir la checklist : T-N02 (TEST_DBA crée un utilisateur), T-N05 (verrouillage après échecs répétés), T-N06 (délégation non autorisée) et preuve réseau NET-11.
+
+Preuves : results/after, results/comparison, results/tests, results/repeatability. Commit lié : 9039d97.
+
+Suite : README, diagrammes, rapport en anglais, présentation, script de démo.
