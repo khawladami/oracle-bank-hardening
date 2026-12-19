@@ -1,8 +1,8 @@
 ﻿test_id,checklist_ref,account,check,expected,observed,verdict,time
-E-01,T-N02,TEST_DBA,creates a user after DBA was revoked,ORA-01031 or ORA-01045,ORA-01031,PASS,2026-12-19T16:19:30
-E-02,T-N05,(probe account),account locks after repeated invalid passwords,ORA-28000 and LOCKED(TIMED),"valid login OK; wrong passwords -> ORA-01017,ORA-01017,ORA-01017,ORA-01017,ORA-01017,ORA-28000,ORA-28000; correct password after lock -> ORA-28000; status LOCKED(TIMED); FAILED_LOGIN_ATTEMPTS 5",PASS,2026-12-19T16:19:54
-E-03,audit / K6,SEC_AUDITOR,failed logons of E-02 are in UNIFIED_AUDIT_TRAIL,every attempt recorded,found 8 of 8 failed logons for LPF6FBBB | rc=1017 policy=ORA_LOGON_FAILURES; rc=28000 policy=ORA_LOGON_FAILURES,PASS,2026-12-19T16:19:56
-E-04,T-N06,BANK_MANAGER,grants a privilege or role to BANK_APP,ORA-01031 / ORA-01929 / ORA-41900 / ORA-01932,object grant -> ORA-01031; role grant -> ORA-01932,PASS,2026-12-19T16:19:58
-E-05,T-N04,BANK_MANAGER,reads SYS.USER$ (unauthorized table),ORA-00942,ORA-00942,PASS,2026-12-19T16:20:00
-E-06,NET-11,(network),port 1521 from the LAN address,refused,127.0.0.1:1521 reachable; LAN address 192.168.x.x:1521 not reachable,PASS,2026-12-19T16:20:02
-E-07,state,SYSTEM,lab left in its hardened state,no residue,"TEST_DBA LOCKED, no probe account left, BANK_APP has no direct grant",PASS,2026-12-19T16:20:02
+E-01,T-N02,TEST_DBA,creates a user after DBA was revoked,ORA-01031 or ORA-01045,ORA-01031,PASS,2026-12-19T18:02:44
+E-02,T-N05,(probe account),account locks after repeated invalid passwords,ORA-28000 and LOCKED(TIMED),"valid login OK; wrong passwords -> ORA-01017,ORA-01017,ORA-01017,ORA-01017,ORA-01017,ORA-28000,ORA-28000; correct password after lock -> ORA-28000; status LOCKED(TIMED); FAILED_LOGIN_ATTEMPTS 5",PASS,2026-12-19T18:03:09
+E-03,audit / K6,SEC_AUDITOR,failed logons of E-02 are in UNIFIED_AUDIT_TRAIL,every attempt recorded,found 8 of 8 failed logons for LP0DD5B8 | rc=1017 policy=ORA_LOGON_FAILURES; rc=28000 policy=ORA_LOGON_FAILURES,PASS,2026-12-19T18:03:12
+E-04,T-N06,BANK_MANAGER,grants a privilege or role to BANK_APP,ORA-01031 / ORA-01929 / ORA-41900 / ORA-01932,object grant -> ORA-01031; role grant -> ORA-01932,PASS,2026-12-19T18:03:14
+E-05,T-N04,BANK_MANAGER,reads SYS.USER$ (unauthorized table),ORA-00942,ORA-00942,PASS,2026-12-19T18:03:16
+E-06,NET-11,(network),port 1521 from the LAN address,refused,127.0.0.1:1521 reachable; LAN address 192.168.x.x:1521 not reachable,PASS,2026-12-19T18:03:18
+E-07,state,SYSTEM,lab left in its hardened state,no residue,"TEST_DBA LOCKED, no probe account left, BANK_APP has no direct grant",PASS,2026-12-19T18:03:18

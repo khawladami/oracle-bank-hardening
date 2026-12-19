@@ -1,10 +1,10 @@
-Network evidence collected 2026-12-19T16:20:03
+Network evidence collected 2026-12-19T18:03:19
 (only listener, port and firewall information; no environment variables)
 
 ======================================================================
 NET-01/03 listener status (lsnrctl status)
 ======================================================================
-LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 19-DEC-2026 16:20:03
+LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 19-DEC-2026 18:03:19
 
 Copyright (c) 1991, 2026, Oracle.  All rights reserved.
 
@@ -14,7 +14,7 @@ STATUS of the LISTENER
 Alias                     LISTENER
 Version                   TNSLSNR for Linux: Version 23.26.3.0.0 - Production
 Start Date                19-DEC-2026 16:10:57
-Uptime                    0 days 0 hr. 9 min. 6 sec
+Uptime                    0 days 1 hr. 52 min. 21 sec
 Trace Level               off
 Security                  ON: Local OS Authentication
 SNMP                      OFF
@@ -38,7 +38,7 @@ The command completed successfully
 ======================================================================
 NET-03 registered services (lsnrctl services)
 ======================================================================
-LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 19-DEC-2026 16:20:03
+LSNRCTL for Linux: Version 23.26.3.0.0 - Production on 19-DEC-2026 18:03:19
 
 Copyright (c) 1991, 2026, Oracle.  All rights reserved.
 
@@ -47,19 +47,19 @@ Services Summary...
 Service "5a4cdd399cf90ffbe0632600010a057a" has 1 instance(s).
   Instance "FREE", status READY, has 1 handler(s) for this service...
     Handler(s):
-      "DEDICATED" established:28 refused:0 state:ready
+      "DEDICATED" established:42 refused:0 state:ready
          LOCAL SERVER
 Service "FREE" has 1 instance(s).
   Instance "FREE", status READY, has 1 handler(s) for this service...
     Handler(s):
-      "DEDICATED" established:28 refused:0 state:ready
+      "DEDICATED" established:42 refused:0 state:ready
          LOCAL SERVER
 Service "FREEXDB" has 1 instance(s).
   Instance "FREE", status READY, has 0 handler(s) for this service...
 Service "freepdb1" has 1 instance(s).
   Instance "FREE", status READY, has 1 handler(s) for this service...
     Handler(s):
-      "DEDICATED" established:28 refused:0 state:ready
+      "DEDICATED" established:42 refused:0 state:ready
          LOCAL SERVER
 The command completed successfully
 
@@ -82,21 +82,21 @@ NET-06 docker inspect, host port bindings only
 NET-02 Windows sockets on port 1521 (netstat -ano)
 ======================================================================
   TCP    127.0.0.1:1521         0.0.0.0:0              LISTENING       6364
-  TCP    127.0.0.1:53135        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53137        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53139        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53141        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53143        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53145        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53149        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53152        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53154        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53156        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53158        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53160        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53162        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53164        127.0.0.1:1521         TIME_WAIT       0
-  TCP    127.0.0.1:53165        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53836        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53838        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53840        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53842        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53844        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53846        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53848        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53850        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53852        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53854        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53856        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53859        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53863        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53866        127.0.0.1:1521         TIME_WAIT       0
+  TCP    127.0.0.1:53867        127.0.0.1:1521         TIME_WAIT       0
 
 ======================================================================
 NET-07 Windows firewall profiles (netsh)
